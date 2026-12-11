@@ -24,6 +24,12 @@ export const turnstileSiteKey = '0x4AAAAAAGFtYTS1bmnNUjnr';
     docs/whatsapp-setup.md). Lists Meta on the privacy page, because it then receives the lead's name and phone. */
 export const whatsappAlerts = false;
 
+/** PCA's WhatsApp number (the one on the owner's phone), digits only with the country code: no +, no spaces.
+    After sending any form, the visitor gets a "Escribir por WhatsApp" button that opens a chat with this number
+    and a message already written with their first name (components/forms/WhatsAppCta.astro).
+    Empty ('') = no button. Also lists WhatsApp (Meta) on the privacy page while it is set. */
+export const whatsappNumber = '34659113249';
+
 /** Turn on (true) when Telegram alerts are switched on in Supabase (TELEGRAM_* secrets, see the CRM repo's
     docs/telegram-setup.md). Lists Telegram on the privacy page, because it then receives the lead's name and phone. */
 export const telegramAlerts = true;

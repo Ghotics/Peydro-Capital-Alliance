@@ -6,6 +6,7 @@ import { prefersReducedMotion } from '../utils/motion';
 import { carryAttribution, readAttribution } from './attribution';
 import { submitLead, type LeadPayload } from './submit';
 import { startHumanCheck } from './turnstile';
+import { whatsappLink } from './whatsapp';
 
 type StepName = 'contact' | 'done' | 'finished';
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -116,6 +117,10 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
     root.querySelectorAll<HTMLElement>('[data-echo]').forEach((el) => {
       const key = el.dataset.echo as keyof LeadPayload;
       el.textContent = String(lead[key] ?? '');
+    });
+    /* "Escribir por WhatsApp": the ready-made message, now with the visitor's first name */
+    root.querySelectorAll<HTMLAnchorElement>('[data-wa-link]').forEach((link) => {
+      link.href = whatsappLink(link.dataset.waNumber ?? '', link.dataset.waMessage ?? '', lead.first_name);
     });
     show('done');
   }

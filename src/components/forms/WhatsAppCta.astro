@@ -1,0 +1,38 @@
+---
+/* "¿Prefieres hablar ahora por WhatsApp?" box on the screens after sending a form (LeadForm.astro).
+   The button opens WhatsApp on a chat with PCA's number (whatsappNumber in src/data/forms.ts) with a message
+   already written. The message is ready here except the first name: lead-form.ts adds it after sending.
+   Hidden when whatsappNumber is empty.
+   Texts: src/i18n/forms.ts (wa…)  ·  Link: src/scripts/forms/whatsapp.ts  ·  Styles: _lead-form.scss (.lf-wa) */
+import { whatsappNumber } from '../../data/forms';
+import type { Lang } from '../../i18n/config';
+import { formTexts } from '../../i18n/forms';
+import FormIcon from './FormIcon.astro';
+
+interface Props {
+  lang?: Lang;
+  /** What the request is about, put into the message: "Giza" or a department name. '' = nothing. */
+  topic?: string;
+}
+
+const lang: Lang = Astro.props.lang ?? 'es';
+const t = formTexts[lang];
+const topic = Astro.props.topic ?? '';
+const number = whatsappNumber.replace(/\D/g, '');
+const message = t.waMessage.replace('{topic}', topic ? t.waTopic.replace('{topic}', topic) : '');
+---
+{number && (
+  <div class="lf-wa">
+    <p class="lf-wa-title"><FormIcon name="chat" class="lf-wa-icon" /> {t.waTitle}</p>
+    <p class="lf-wa-text">{t.waText}</p>
+    <a
+      class="btn btn-whatsapp"
+      href={`https://wa.me/${number}`}
+      target="_blank"
+      rel="noopener"
+      data-wa-link
+      data-wa-number={number}
+      data-wa-message={message}
+    >{t.waButton} <span class="arrow">→</span></a>
+  </div>
+)}

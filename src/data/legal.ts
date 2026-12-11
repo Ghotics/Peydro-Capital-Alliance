@@ -3,7 +3,7 @@
    Texts that change with the language have an `es` and an `en` version.
    Have a lawyer or data-protection adviser review the final text before the site goes live. */
 import type { Lang } from '../i18n/config';
-import { telegramAlerts, turnstileSiteKey, whatsappAlerts } from './forms';
+import { telegramAlerts, turnstileSiteKey, whatsappAlerts, whatsappNumber } from './forms';
 
 /** A text in both languages. */
 export type Bilingual = Record<Lang, string>;
@@ -38,7 +38,7 @@ export const regulatory: Record<'insurance' | 'investment', Bilingual> = {
 export const legalUpdated: Bilingual = { es: '17 de noviembre de 2026', en: '17 November 2026' };
 
 /** Last time the privacy text changed. Update it (both languages) whenever the policy changes. */
-export const privacyUpdated: Bilingual = { es: '17 de noviembre de 2026', en: '17 November 2026' };
+export const privacyUpdated: Bilingual = { es: '11 de diciembre de 2026', en: '11 December 2026' };
 
 /** How long leads that never become clients are kept after the last contact. */
 export const leadRetention: Bilingual = { es: '12 meses', en: '12 months' };
@@ -101,14 +101,29 @@ export const processors: Processor[] = [
       en: 'EU-US Data Privacy Framework (art. 45 GDPR)',
     },
   },
-  // Listed automatically once WhatsApp alerts are on (whatsappAlerts in src/data/forms.ts).
-  ...(whatsappAlerts
+  // Listed automatically while the "Escribir por WhatsApp" button is on (whatsappNumber) or WhatsApp alerts are on
+  // (whatsappAlerts), both in src/data/forms.ts. The purpose lists only what is switched on.
+  ...(whatsappNumber || whatsappAlerts
     ? [
         {
           name: 'Meta Platforms Ireland Ltd. (WhatsApp Business)',
           purpose: {
-            es: 'Aviso interno por WhatsApp al equipo de PCA cuando llega una consulta general o del formulario rápido (nombre, teléfono y formulario).',
-            en: 'Internal WhatsApp alert to the PCA team when a general enquiry or quick-form request arrives (name, phone and form).',
+            es: [
+              whatsappNumber &&
+                'Conversación por WhatsApp con PCA, solo si decides escribirnos. Algunas respuestas pueden ser automáticas; siempre puedes pedir hablar con una persona.',
+              whatsappAlerts &&
+                'Aviso interno por WhatsApp al equipo de PCA cuando llega una consulta general o del formulario rápido (nombre, teléfono y formulario).',
+            ]
+              .filter(Boolean)
+              .join(' '),
+            en: [
+              whatsappNumber &&
+                'WhatsApp conversation with PCA, only if you choose to write to us. Some replies may be automatic; you can always ask to talk to a person.',
+              whatsappAlerts &&
+                'Internal WhatsApp alert to the PCA team when a general enquiry or quick-form request arrives (name, phone and form).',
+            ]
+              .filter(Boolean)
+              .join(' '),
           },
           location: {
             es: 'Irlanda (UE), con posibles transferencias a Estados Unidos',
