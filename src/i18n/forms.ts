@@ -39,8 +39,8 @@ const es = {
   honeypot: 'Página web',
   consentBefore: 'He leído la',
   consentLink: 'Política de privacidad',
-  consentAfter: 'y la información sobre el tratamiento de mis datos.',
-  consentError: 'Para enviar la solicitud tienes que aceptar la política de privacidad.',
+  consentAfter: 'y la información sobre el tratamiento de mis datos, y acepto que PCA me contacte por teléfono, WhatsApp o correo electrónico para atender mi solicitud.',
+  consentError: 'Para enviar la solicitud tienes que aceptar la política de privacidad y que te contactemos.',
   sendError: 'No hemos podido enviar tu solicitud. Comprueba tu conexión e inténtalo de nuevo.',
 
   /* after sending */
@@ -59,12 +59,19 @@ const es = {
   thanks: 'Gracias,',
   finishedText: 'Tu consulta queda enviada sin cita. El equipo de PCA la revisará y te responderá lo antes posible.',
 
+  /* "talk on WhatsApp now" box after sending the quick form (WhatsAppCta.astro) */
+  waTitle: '¿Prefieres hablar ahora por WhatsApp?',
+  waText: 'Escríbenos y seguimos la conversación por WhatsApp. El mensaje ya está escrito: solo tienes que enviarlo.',
+  waButton: 'Escribir por WhatsApp',
+  /** The message the visitor sends. {name} = their first name. */
+  waMessage: 'Hola, soy {name}. Acabo de enviar una solicitud en la web de Peydro Capital Alliance. ¿Podemos hablar por aquí?',
+
   /* short privacy notice inside the form */
   privacy: {
     title: 'Información básica sobre protección de datos',
     controller: 'Responsable',
     purpose: 'Finalidad',
-    purposeText: 'Atender tu solicitud, contactarte y, si lo pides, gestionar tu cita.',
+    purposeText: 'Atender tu solicitud, contactarte por teléfono, WhatsApp o correo y, si lo pides, gestionar tu cita.',
     basis: 'Legitimación',
     basisText: 'Tu propia solicitud (art. 6.1.b RGPD).',
     recipients: 'Destinatarios',
@@ -109,8 +116,8 @@ const en: typeof es = {
   honeypot: 'Website',
   consentBefore: "I've read the",
   consentLink: 'Privacy policy',
-  consentAfter: 'and the information about how my data is used.',
-  consentError: 'To send the request you need to accept the privacy policy.',
+  consentAfter: 'and the information about how my data is used, and I agree that PCA may contact me by phone, WhatsApp or email about my request.',
+  consentError: 'To send the request you need to accept the privacy policy and agree to be contacted.',
   sendError: "We couldn't send your request. Check your connection and try again.",
 
   donePillBooking: 'Request received · Optional next step',
@@ -127,11 +134,16 @@ const en: typeof es = {
   thanks: 'Thank you,',
   finishedText: 'Your enquiry has been sent without a meeting. The PCA team will review it and reply as soon as possible.',
 
+  waTitle: 'Would you rather talk on WhatsApp now?',
+  waText: "Message us and we'll carry on the conversation on WhatsApp. The message is already written: you just need to send it.",
+  waButton: 'Message us on WhatsApp',
+  waMessage: "Hi, I'm {name}. I've just sent a request on the Peydro Capital Alliance website. Can we talk here?",
+
   privacy: {
     title: 'Basic information on data protection',
     controller: 'Controller',
     purpose: 'Purpose',
-    purposeText: 'To handle your request, contact you and, if you ask, manage your appointment.',
+    purposeText: 'To handle your request, contact you by phone, WhatsApp or email and, if you ask, manage your appointment.',
     basis: 'Legal basis',
     basisText: 'Your own request (art. 6.1.b GDPR).',
     recipients: 'Recipients',

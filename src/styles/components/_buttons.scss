@@ -39,6 +39,19 @@
   }
 }
 
+/* "Escribir por WhatsApp": WhatsApp-style green, dark enough for white text (5:1) in both palettes */
+.btn-whatsapp {
+  background: var(--wa-green);
+  color: #fff;
+  box-shadow: 0 10px 30px -12px rgba(26, 127, 75, .55);
+
+  &:hover {
+    background: var(--wa-green-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -14px rgba(26, 127, 75, .65);
+  }
+}
+
 /* inline "See how we work →" style link */
 .textlink {
   color: var(--gold-2);

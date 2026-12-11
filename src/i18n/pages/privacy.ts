@@ -16,7 +16,7 @@ const es = {
     title: 'En resumen',
     controller: 'Responsable',
     purpose: 'Finalidad',
-    purposeText: 'Atender tu solicitud, contactarte y, si lo pides, gestionar tu cita.',
+    purposeText: 'Atender tu solicitud, contactarte por teléfono, WhatsApp o correo y, si lo pides, gestionar tu cita.',
     basis: 'Legitimación',
     basisText: 'Tu propia solicitud (medidas precontractuales, art. 6.1.b RGPD).',
     recipients: 'Destinatarios',
@@ -38,6 +38,7 @@ const es = {
       '<b>Los que escribes en el formulario:</b> nombre, apellidos, correo electrónico y teléfono. En los formularios de Business Office, también el edificio y el número de local. Además, la nota o el mensaje, si decides escribirlo.',
       '<b>De dónde llegas:</b> el código de la campaña o del código QR por el que entras (por ejemplo, el de un cartel), la página del formulario y la fecha y hora del envío.',
       '<b>Si reservas una cita:</b> los datos que introduces en el calendario de reservas (nombre, correo, día, hora y modalidad de la reunión).',
+      '<b>Si nos escribes por WhatsApp:</b> tu número, tu nombre de perfil y los mensajes de la conversación con PCA.',
       '<b>Datos técnicos de la visita:</b> tu dirección IP y el tipo de navegador, que registra el servicio que aloja la web (ver el punto 5).',
     ],
     after: [
@@ -50,7 +51,7 @@ const es = {
     headWhat: 'Para qué',
     headBasis: 'Base legal',
     rows: [
-      ['Atender tu solicitud, llamarte o escribirte para responderte.', 'Aplicar, a petición tuya, medidas precontractuales (art. 6.1.b RGPD).'],
+      ['Atender tu solicitud y contactarte por teléfono, WhatsApp o correo para responderte.', 'Aplicar, a petición tuya, medidas precontractuales (art. 6.1.b RGPD).'],
       ['Gestionar la cita, si decides reservarla, y enviarte la confirmación.', 'Aplicar, a petición tuya, medidas precontractuales (art. 6.1.b RGPD).'],
       ['Saber por qué campaña o código QR nos encontraste, para medir qué publicidad funciona.', 'Nuestro interés legítimo en medir nuestras campañas (art. 6.1.f RGPD). Puedes oponerte.'],
       ['Cumplir nuestras obligaciones legales y defendernos ante posibles reclamaciones.', 'Obligación legal (art. 6.1.c RGPD) e interés legítimo (art. 6.1.f RGPD).'],
@@ -129,7 +130,7 @@ const en: typeof es = {
     title: 'In short',
     controller: 'Controller',
     purpose: 'Purpose',
-    purposeText: 'To handle your request, contact you and, if you ask, manage your appointment.',
+    purposeText: 'To handle your request, contact you by phone, WhatsApp or email and, if you ask, manage your appointment.',
     basis: 'Legal basis',
     basisText: 'Your own request (pre-contractual steps, art. 6.1.b GDPR).',
     recipients: 'Recipients',
@@ -151,6 +152,7 @@ const en: typeof es = {
       '<b>What you type in the form:</b> first name, last name, email and phone number. In the Business Office forms, also the building and unit number. And the note or message, if you choose to write one.',
       '<b>Where you come from:</b> the campaign or QR code you came through (for example, one on a poster), the form page, and the date and time it was sent.',
       '<b>If you book an appointment:</b> the details you enter in the booking calendar (name, email, day, time and type of meeting).',
+      '<b>If you write to us on WhatsApp:</b> your number, your profile name and the messages in your conversation with PCA.',
       '<b>Technical data about the visit:</b> your IP address and browser type, recorded by the service that hosts the website (see section 5).',
     ],
     after: [
@@ -163,7 +165,7 @@ const en: typeof es = {
     headWhat: 'What for',
     headBasis: 'Legal basis',
     rows: [
-      ['To handle your request, and call or write to you to reply.', 'Taking pre-contractual steps at your request (art. 6.1.b GDPR).'],
+      ['To handle your request, and contact you by phone, WhatsApp or email to reply.', 'Taking pre-contractual steps at your request (art. 6.1.b GDPR).'],
       ['To manage the appointment, if you choose to book one, and send you the confirmation.', 'Taking pre-contractual steps at your request (art. 6.1.b GDPR).'],
       ['To know which campaign or QR code led you to us, to measure which advertising works.', 'Our legitimate interest in measuring our campaigns (art. 6.1.f GDPR). You can object.'],
       ['To meet our legal obligations and defend ourselves against possible claims.', 'Legal obligation (art. 6.1.c GDPR) and legitimate interest (art. 6.1.f GDPR).'],

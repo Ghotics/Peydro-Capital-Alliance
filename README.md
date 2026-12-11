@@ -159,6 +159,12 @@ src/
   to the `ALLOWED_ORIGINS` secret of the function in Supabase (see the CRM README).
 - **Booking:** after sending, Giza and Business Office offer "Reservar asesoramiento". It opens the specialist's Cal.com page
   with the name and email filled in. Until `calLink` is set in `data/forms.ts`, the button explains the calendar isn't connected yet.
+- **WhatsApp (quick form only):** after sending the quick form, the thank-you screen shows "¿Prefieres hablar ahora por WhatsApp?"
+  with an "Escribir por WhatsApp" button (`components/forms/WhatsAppCta.astro`, turned on with the `whatsapp` prop of `LeadForm`).
+  It opens WhatsApp on a chat with PCA's number (`whatsappNumber` in `data/forms.ts`) with a message already written that
+  includes the visitor's first name (texts `wa…` in `i18n/forms.ts`, link in `scripts/forms/whatsapp.ts`).
+  Giza and Business Office don't show it. Empty `whatsappNumber` = no button anywhere.
+  The privacy tick box on every form also says PCA may contact the visitor by phone, WhatsApp or email.
 - A hidden "website" field catches spam bots: if it is filled in, the form pretends to succeed and sends nothing.
 - **Privacy:** every form has the privacy tick box, a short data-protection notice (`PrivacyNotice`) and a link to `/privacidad`
   that opens in a new tab, so the visitor doesn't lose what they typed. The message box is always optional.

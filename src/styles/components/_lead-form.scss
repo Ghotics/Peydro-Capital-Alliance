@@ -452,6 +452,38 @@
   border-radius: 12px;
 }
 
+/* "¿Prefieres hablar ahora por WhatsApp?" box after sending (components/forms/WhatsAppCta.astro) */
+.lf-wa {
+  max-width: 52ch;
+  margin: 0 auto 1.4rem;
+  padding: 1.1rem 1.2rem 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+}
+
+.lf-wa-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  margin-bottom: .35rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lf-wa-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--wa-green);
+}
+
+.lf-wa-text {
+  margin: 0 auto 1rem;
+  font-size: .86rem;
+  color: var(--muted);
+}
+
 /* Cloudflare "are you human?" box: empty for most visitors, a small checkbox for suspicious ones. */
 .lf-human:not(:empty) {
   margin-block: 1rem;

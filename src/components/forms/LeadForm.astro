@@ -14,6 +14,7 @@ import { formTexts } from '../../i18n/forms';
 import { pathFor } from '../../i18n/routes';
 import { url } from '../../utils/url';
 import PrivacyNotice from './PrivacyNotice.astro';
+import WhatsAppCta from './WhatsAppCta.astro';
 
 interface Props {
   kind: FormKind;
@@ -36,6 +37,8 @@ interface Props {
   calLink?: string;
   /** Who the meeting is with, e.g. "Irene" or "el especialista de tu departamento". */
   bookingWith?: string;
+  /** After sending, offer "Escribir por WhatsApp" with a ready-made message (quick form only). */
+  whatsapp?: boolean;
   /** The "← Volver a …" link under the form. Plain site paths ('/asesoramiento'); the sub-folder is added here. */
   backHref?: string;
   backLabel?: string;
@@ -58,6 +61,7 @@ const {
   booking = false,
   calLink = '',
   bookingWith = t.bookingWith,
+  whatsapp = false,
   backHref,
   backLabel = t.backLabel,
   homeHref = pathFor('home', lang),
@@ -169,6 +173,7 @@ const id = `lf-${kind}${area ? `-${area}` : ''}`;
     ) : (
       <>
         <p class="lf-sub">{t.doneText}</p>
+        {whatsapp && <WhatsAppCta lang={lang} />}
         <div class="lf-actions"><a class="btn btn-ghost" href={homeLink}>{homeLabel}</a></div>
       </>
     )}
