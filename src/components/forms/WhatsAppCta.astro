@@ -1,5 +1,6 @@
 ---
-/* "¿Prefieres hablar ahora por WhatsApp?" box on the screens after sending a form (LeadForm.astro).
+/* "¿Prefieres hablar ahora por WhatsApp?" box on the screen after sending the quick form
+   (LeadForm.astro with the `whatsapp` prop: only src/pages/contacto-rapido.astro uses it).
    The button opens WhatsApp on a chat with PCA's number (whatsappNumber in src/data/forms.ts) with a message
    already written. The message is ready here except the first name: lead-form.ts adds it after sending.
    Hidden when whatsappNumber is empty.
@@ -11,15 +12,12 @@ import FormIcon from './FormIcon.astro';
 
 interface Props {
   lang?: Lang;
-  /** What the request is about, put into the message: "Giza" or a department name. '' = nothing. */
-  topic?: string;
 }
 
 const lang: Lang = Astro.props.lang ?? 'es';
 const t = formTexts[lang];
-const topic = Astro.props.topic ?? '';
 const number = whatsappNumber.replace(/\D/g, '');
-const message = t.waMessage.replace('{topic}', topic ? t.waTopic.replace('{topic}', topic) : '');
+const message = t.waMessage;
 ---
 {number && (
   <div class="lf-wa">

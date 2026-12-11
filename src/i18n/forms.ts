@@ -59,14 +59,12 @@ const es = {
   thanks: 'Gracias,',
   finishedText: 'Tu consulta queda enviada sin cita. El equipo de PCA la revisará y te responderá lo antes posible.',
 
-  /* "talk on WhatsApp now" box after sending (WhatsAppCta.astro) */
+  /* "talk on WhatsApp now" box after sending the quick form (WhatsAppCta.astro) */
   waTitle: '¿Prefieres hablar ahora por WhatsApp?',
   waText: 'Escríbenos y seguimos la conversación por WhatsApp. El mensaje ya está escrito: solo tienes que enviarlo.',
   waButton: 'Escribir por WhatsApp',
-  /** The message the visitor sends. {name} = their first name; {topic} = waTopic, or nothing when the form has no topic. */
-  waMessage: 'Hola, soy {name}. Acabo de enviar una solicitud en la web de Peydro Capital Alliance{topic}. ¿Podemos hablar por aquí?',
-  /** {topic} = "Giza" or the Business Office department name */
-  waTopic: ' sobre {topic}',
+  /** The message the visitor sends. {name} = their first name. */
+  waMessage: 'Hola, soy {name}. Acabo de enviar una solicitud en la web de Peydro Capital Alliance. ¿Podemos hablar por aquí?',
 
   /* short privacy notice inside the form */
   privacy: {
@@ -139,8 +137,7 @@ const en: typeof es = {
   waTitle: 'Would you rather talk on WhatsApp now?',
   waText: "Message us and we'll carry on the conversation on WhatsApp. The message is already written: you just need to send it.",
   waButton: 'Message us on WhatsApp',
-  waMessage: "Hi, I'm {name}. I've just sent a request on the Peydro Capital Alliance website{topic}. Can we talk here?",
-  waTopic: ' about {topic}',
+  waMessage: "Hi, I'm {name}. I've just sent a request on the Peydro Capital Alliance website. Can we talk here?",
 
   privacy: {
     title: 'Basic information on data protection',

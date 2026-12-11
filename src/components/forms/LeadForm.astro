@@ -8,7 +8,7 @@
    The field names (first_name, email, building…) are the names the database columns will have,
    so what the form collects and what gets saved line up one to one — in either language. */
 import type { FormKind } from '../../data/forms';
-import { areas, buildings, confirmationEmails, turnstileSiteKey } from '../../data/forms';
+import { buildings, confirmationEmails, turnstileSiteKey } from '../../data/forms';
 import type { Lang } from '../../i18n/config';
 import { formTexts } from '../../i18n/forms';
 import { pathFor } from '../../i18n/routes';
@@ -37,6 +37,8 @@ interface Props {
   calLink?: string;
   /** Who the meeting is with, e.g. "Irene" or "el especialista de tu departamento". */
   bookingWith?: string;
+  /** After sending, offer "Escribir por WhatsApp" with a ready-made message (quick form only). */
+  whatsapp?: boolean;
   /** The "← Volver a …" link under the form. Plain site paths ('/asesoramiento'); the sub-folder is added here. */
   backHref?: string;
   backLabel?: string;
@@ -59,6 +61,7 @@ const {
   booking = false,
   calLink = '',
   bookingWith = t.bookingWith,
+  whatsapp = false,
   backHref,
   backLabel = t.backLabel,
   homeHref = pathFor('home', lang),
@@ -69,9 +72,6 @@ const backLink = backHref ? url(backHref) : undefined;
 const homeLink = url(homeHref);
 const privacyLink = url(pathFor('privacy', lang));
 const id = `lf-${kind}${area ? `-${area}` : ''}`;
-/* What the WhatsApp message says the request is about: Giza, or the Business Office department.
-   The quick form and "Consulta general" have no topic. */
-const waTopic = kind === 'giza' ? 'Giza' : kind === 'business_office' ? (areas.find((a) => a.slug === area)?.name ?? '') : '';
 ---
 <div class="lead-form" data-lead-form data-kind={kind} data-area={area} data-cal={calLink} data-turnstile={turnstileSiteKey || undefined} data-lang={lang}>
   <form class="lf-form" novalidate>
@@ -162,7 +162,6 @@ const waTopic = kind === 'giza' ? 'Giza' : kind === 'business_office' ? (areas.f
     {booking ? (
       <>
         <p class="lf-sub">{t.doneBookingText.replace('{who}', bookingWith)}</p>
-        <WhatsAppCta lang={lang} topic={waTopic} />
         <div class="lf-actions">
           <button type="button" class="btn btn-primary" data-book>{t.book} <span class="arrow">→</span></button>
           <button type="button" class="btn btn-ghost" data-finish>{t.finish}</button>
@@ -174,7 +173,7 @@ const waTopic = kind === 'giza' ? 'Giza' : kind === 'business_office' ? (areas.f
     ) : (
       <>
         <p class="lf-sub">{t.doneText}</p>
-        <WhatsAppCta lang={lang} topic={waTopic} />
+        {whatsapp && <WhatsAppCta lang={lang} />}
         <div class="lf-actions"><a class="btn btn-ghost" href={homeLink}>{homeLabel}</a></div>
       </>
     )}
@@ -186,7 +185,6 @@ const waTopic = kind === 'giza' ? 'Giza' : kind === 'business_office' ? (areas.f
       <div class="lf-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" /></svg></div>
       <h2 class="lf-title" id={`${id}-t4`} tabindex="-1">{t.thanks} <span data-echo="first_name"></span></h2>
       <p class="lf-sub">{t.finishedText}</p>
-      <WhatsAppCta lang={lang} topic={waTopic} />
       <div class="lf-actions"><a class="btn btn-ghost" href={homeLink}>{homeLabel}</a></div>
     </section>
   )}

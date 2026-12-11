@@ -25,8 +25,9 @@ export const turnstileSiteKey = '0x4AAAAAAGFtYTS1bmnNUjnr';
 export const whatsappAlerts = false;
 
 /** PCA's WhatsApp number (the one on the owner's phone), digits only with the country code: no +, no spaces.
-    After sending any form, the visitor gets a "Escribir por WhatsApp" button that opens a chat with this number
-    and a message already written with their first name (components/forms/WhatsAppCta.astro).
+    After sending the quick form (/contacto-rapido), the visitor gets a "Escribir por WhatsApp" button that opens a chat
+    with this number and a message already written with their first name (components/forms/WhatsAppCta.astro).
+    Giza and Business Office don't show it.
     Empty ('') = no button. Also lists WhatsApp (Meta) on the privacy page while it is set. */
 export const whatsappNumber = '34659113249';
 
