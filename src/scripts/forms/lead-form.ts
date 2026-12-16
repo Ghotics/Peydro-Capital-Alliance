@@ -5,7 +5,7 @@ import type { FormKind } from '../../data/forms';
 import { prefersReducedMotion } from '../utils/motion';
 import { carryAttribution, readAttribution } from './attribution';
 import { suggestEmail } from './email-hint';
-import { submitLead, type LeadPayload } from './submit';
+import { HumanCheckRefused, submitLead, type LeadPayload } from './submit';
 import { startHumanCheck } from './turnstile';
 import { whatsappLink } from './whatsapp';
 
@@ -52,7 +52,20 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
     root.querySelector<HTMLElement>('[data-turnstile-box]'),
     root.dataset.turnstile ?? '',
     root.dataset.lang ?? 'es',
+    {
+      onPassed: () => {
+        if (!sendWhenTicked) return;
+        sendWhenTicked = false;
+        submitButton?.click(); // they had already pressed the send button
+      },
+      onFailed: () => {
+        if (!sendWhenTicked) return;
+        sendWhenTicked = false;
+        showHumanNote('failed');
+      },
+    },
   );
+  let sendWhenTicked = false;
 
   let busy = false;
   let sent: { lead: LeadPayload; leadId: string } | null = null;
@@ -155,7 +168,8 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
   const hintBox = root.querySelector<HTMLElement>('[data-hint-box]');
   let keptAddress = ''; // the visitor said this one is right
   let sendAfterAnswer = false;
-  let pressingSend = false;
+  let pressing = false; // a mouse button or a finger is down
+  let askAfterPress = false;
 
   function showEmailHint(): boolean {
     const suggestion = value('email') === keptAddress ? null : suggestEmail(value('email'));
@@ -180,17 +194,27 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
     if (sendAfterAnswer) submitButton?.click(); // they had already pressed the send button
     else email?.focus();
   }
-  /* Going straight from the box to the send button: the question would push the button away from under the finger
-     and the press would be lost, so it waits for the press and is asked when sending. */
-  submitButton?.addEventListener('pointerdown', () => {
-    pressingSend = true;
+  /* The question takes up room and moves what is below it. If the visitor left the box by pressing something
+     (the privacy tick, the send button…), it waits for that press to end, or the press would miss its target. */
+  document.addEventListener('pointerdown', () => {
+    pressing = true;
   });
+  ['pointerup', 'pointercancel'].forEach((type) =>
+    document.addEventListener(type, () =>
+      setTimeout(() => {
+        pressing = false;
+        if (askAfterPress) showEmailHint();
+        askAfterPress = false;
+      }, 300), // on phones the click comes a moment after the finger is lifted
+    ),
+  );
   email?.addEventListener('change', () => {
-    if (!pressingSend) showEmailHint();
+    if (pressing) askAfterPress = true;
+    else showEmailHint();
   });
   email?.addEventListener('input', () => {
     sendAfterAnswer = false;
-    pressingSend = false;
+    askAfterPress = false;
     if (hintBox) hintBox.hidden = true;
   });
   hintBox?.querySelector('[data-hint-fix]')?.addEventListener('click', () => answerEmailHint(suggestEmail(value('email')) ?? value('email')));
@@ -208,12 +232,24 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
     link.addEventListener('click', () => chooseTopic(link.dataset.topic ?? '')),
   );
 
+  /* ---------- anti-spam check: "marca la casilla de abajo" or "no hemos podido confirmar…" (HumanCheck.astro) ---------- */
+  function showHumanNote(which: 'tick' | 'failed' | null): void {
+    root.querySelectorAll<HTMLElement>('[data-human-note]').forEach((note) => {
+      note.hidden = note.dataset.humanNote !== which;
+      if (note.hidden) return;
+      note.focus({ preventScroll: true }); // the next Tab goes to the box
+      note.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  }
+
   /* ---------- sending ---------- */
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy) return;
     if (!validate()) return;
     if (askAboutEmail()) return;
+    sendWhenTicked = false;
+    showHumanNote(null);
 
     const lead = buildLead();
 
@@ -231,14 +267,22 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
     try {
       /* With the human check on, wait for its token first (usually ready long before the click). */
       const token = humanCheck ? await humanCheck.token() : null;
-      if (humanCheck && !token) throw new Error('Human check did not finish');
-      const { leadId } = await submitLead(lead, token);
-      showSent(lead, leadId);
+      if (humanCheck && !token) {
+        sendWhenTicked = humanCheck.asking();
+        showHumanNote(sendWhenTicked ? 'tick' : 'failed');
+        return;
+      }
+      try {
+        const { leadId } = await submitLead(lead, token);
+        showSent(lead, leadId);
+      } finally {
+        humanCheck?.reset(); // each token works once
+      }
     } catch (error) {
       console.error('Lead could not be sent', error);
-      if (sendError) sendError.hidden = false;
+      if (error instanceof HumanCheckRefused) showHumanNote('failed');
+      else if (sendError) sendError.hidden = false;
     } finally {
-      humanCheck?.reset(); // each token works once
       busy = false;
       if (submitButton) submitButton.disabled = false;
       if (submitLabel) submitLabel.textContent = idleLabel;

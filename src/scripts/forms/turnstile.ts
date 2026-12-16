@@ -39,26 +39,46 @@ function loadTurnstile(): Promise<Turnstile> {
 }
 
 export interface HumanCheck {
-  /** The current token, waiting for it if the check is still running. Null if it never arrived. */
+  /** The current token, waiting for it if the check is still running. Null if it never arrived, and null at once
+      when there is a box to tick (see asking) or the check can't be done. */
   token(): Promise<string | null>;
+  /** True while Cloudflare shows the visitor a box to tick. */
+  asking(): boolean;
   /** Tokens work once: get a fresh one after each send. */
   reset(): void;
 }
 
+export interface HumanCheckEvents {
+  /** A token arrived: by itself, or because the visitor ticked the box. */
+  onPassed(): void;
+  /** The check went wrong. Cloudflare tries again on its own. */
+  onFailed(): void;
+}
+
 /** Starts the check inside `box`. Returns null when the check is switched off (no site key). */
-export function startHumanCheck(box: HTMLElement | null, siteKey: string, lang: string): HumanCheck | null {
+export function startHumanCheck(box: HTMLElement | null, siteKey: string, lang: string, events: HumanCheckEvents): HumanCheck | null {
   if (!box || !siteKey) return null;
   let current: string | null = null;
   let widgetId: string | null = null;
   let waiting: ((token: string | null) => void)[] = [];
-  let misconfigured = false;
+  let asking = false;
+  let unavailable = false; // wrong settings, script blocked, browser too old: waiting won't help
 
+  /** Answers every send that is waiting for the token. */
+  const answer = (token: string | null) => {
+    waiting.forEach((resolve) => resolve(token));
+    waiting = [];
+  };
   const receive = (token: string | null) => {
     current = token;
-    if (token) {
-      waiting.forEach((resolve) => resolve(token));
-      waiting = [];
-    }
+    if (!token) return;
+    asking = false;
+    answer(token);
+    events.onPassed();
+  };
+  const giveUp = () => {
+    unavailable = true;
+    answer(null); // show the form's message at once instead of making the visitor wait
   };
 
   loadTurnstile()
@@ -69,28 +89,39 @@ export function startHumanCheck(box: HTMLElement | null, siteKey: string, lang: 
         language: lang,
         callback: (token: string) => receive(token),
         'expired-callback': () => receive(null),
+        'before-interactive-callback': () => {
+          asking = true;
+          answer(null); // it depends on the visitor now: a send that is waiting stops, so the form can tell them
+        },
+        'after-interactive-callback': () => {
+          asking = false;
+        },
+        'unsupported-callback': giveUp,
         'error-callback': (code?: string) => {
           receive(null);
+          asking = false;
           /* scripts/check-flow.mjs looks for this line */
           console.error(`Turnstile error ${code ?? 'unknown'} on ${window.location.hostname}`);
-          if (!SETUP_ERRORS.includes(String(code))) return false;
-          misconfigured = true; // show the form's error at once instead of making the visitor wait
-          waiting.forEach((resolve) => resolve(null));
-          waiting = [];
-          return true;
+          if (SETUP_ERRORS.includes(String(code))) giveUp();
+          events.onFailed();
+          return unavailable;
         },
       });
     })
-    .catch((error) => console.error(error));
+    .catch((error) => {
+      console.error(error);
+      giveUp();
+    });
 
   return {
     token: () =>
-      current || misconfigured
+      current || asking || unavailable
         ? Promise.resolve(current)
         : new Promise((resolve) => {
             waiting.push(resolve);
             setTimeout(() => resolve(current), WAIT_MS);
           }),
+    asking: () => asking,
     reset: () => {
       current = null;
       if (widgetId && window.turnstile) window.turnstile.reset(widgetId);

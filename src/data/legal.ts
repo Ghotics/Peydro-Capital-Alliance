@@ -13,7 +13,7 @@ export const controller = {
   /** Legal company name (razón social). */
   name: 'Peydró Sabido Capital Alliance S.L.',
   /** Tax number (NIF / CIF). */
-  taxId: '[NIF]',
+  taxId: 'B05933304',
   /** Registered address. */
   address: '[Domicilio social completo]',
   /** Mailbox for privacy requests (access, deletion…). Someone must read it. */

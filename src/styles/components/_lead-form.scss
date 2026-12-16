@@ -484,7 +484,25 @@
   color: var(--muted);
 }
 
-/* Cloudflare "are you human?" box: empty for most visitors, a small checkbox for suspicious ones. */
+/* Cloudflare "are you human?" box: empty for most visitors, a small checkbox for suspicious ones.
+   The note above it appears when the send button is pressed before ticking it (components/forms/HumanCheck.astro). */
+.lf-human-note {
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: .86rem;
+}
+
+[data-human-note] {
+  scroll-margin-top: 96px; // under the fixed top bar
+
+  &:focus {
+    outline: none; // focused by the script only, so that the next Tab goes to the box
+  }
+}
+
 .lf-human:not(:empty) {
   margin-block: 1rem;
 }
