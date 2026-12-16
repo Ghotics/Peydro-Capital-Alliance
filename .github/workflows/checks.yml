@@ -1,0 +1,29 @@
+# Runs on every pull request: the site builds and its links, forms and QR addresses are right.
+# It doesn't publish anything and doesn't depend on the host, so it works the same in any GitHub account.
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:build
+      # The same site in a sub-folder, as GitHub Pages serves it without a domain of its own.
+      - name: Build and check inside a sub-folder
+        run: npm run build && npm run check:build
+        env:
+          SITE_URL: https://example.github.io
+          BASE_PATH: /sub-folder

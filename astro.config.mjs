@@ -1,14 +1,15 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import addresses from './src/data/addresses.json' with { type: 'json' };
 
 // https://docs.astro.build/en/reference/configuration-reference/
 //
-// SITE_URL and BASE_PATH are filled in by the GitHub Pages workflow (.github/workflows/deploy.yml):
-//   GitHub Pages → site 'https://ghotics.github.io', base '/Peydro-Capital-Alliance'
-//   custom domain → site 'https://www.example.com', base '' (root)
-// Locally (npm run dev) the site runs at the root: http://localhost:4321/
+// The website's address is "site" in src/data/addresses.json. It is used for the canonical and language links.
+// Nothing needs to be set on the host: `npm run build` is enough (Vercel, Netlify, Cloudflare, Hostinger…).
+// Only the GitHub Pages workflow (.github/workflows/deploy.yml) fills in SITE_URL and BASE_PATH, because without
+// a domain of its own the site lives in a sub-folder there (<account>.github.io/<repository>).
 export default defineConfig({
-  site: process.env.SITE_URL || undefined,
+  site: process.env.SITE_URL || addresses.site,
   base: process.env.BASE_PATH || '/',
 
   /* The two typefaces, served from this site (no request to Google from visitors' browsers, GDPR).

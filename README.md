@@ -17,11 +17,13 @@ See [Languages](#languages-es--en) and [Forms](#forms).
 Requires **Node.js 22.12 or newer** (Astro 6).
 
 ```bash
-npm install        # first time only — commit the generated package-lock.json
+npm ci             # first time, and after pulling changes
 npm run dev        # local site at http://localhost:4321 (reloads as you edit)
 npm run build      # production build into dist/
 npm run preview    # serve the production build locally
 npm run check      # type-check .astro and .ts files
+npm run check:build  # after a build: links, forms and QR addresses
+npm run check:flow   # the forms flow as it is online now (saves nothing)
 ```
 
 ## Project structure
@@ -97,7 +99,8 @@ src/
 | Put the official logo | `src/components/Brand.astro` and `public/favicon.svg` |
 | Change or add a campaign banner of the quick form | `quickBanners` in `src/data/forms.ts` + a picture in `src/assets/banners/` |
 | Change the reasons of the contact / meeting forms | `inquiryTopics` in `src/data/forms.ts`, labels in `src/i18n/forms.ts` |
-| Change which pages are in the menu, or a page's address | `src/i18n/routes.ts` |
+| Change which pages are in the menu, or a page's address | `src/i18n/routes.ts` (the addresses in `campaignEntry` are printed on QR codes: they must keep working) |
+| Change the website's address, or the server of the forms | `src/data/addresses.json`, and the other places in [docs/migration.md](docs/migration.md) |
 | Change colours or fonts | `src/styles/base/_tokens.scss` |
 | Change a screen-size breakpoint | `src/styles/abstracts/_variables.scss` |
 | Style something on one page only | `src/styles/pages/<page>.scss` |
@@ -176,8 +179,8 @@ src/
   links the campaign code and building, saves the lead and returns its id. The lead shows up in the CRM straight away.
 - **Scans:** when someone arrives from outside with `?c=…`, the page sends only that code to the same function,
   so the CRM can show scans → leads for each campaign. No cookies, no personal data.
-- The function only answers this website's address. When the site moves to its own domain, add that domain
-  to the `ALLOWED_ORIGINS` secret of the function in Supabase (see the CRM README).
+- The function only answers this website's address (`WEBSITE_URL` in Supabase). After a change of domain, follow
+  [docs/migration.md](docs/migration.md).
 - **Booking:** after sending, Giza and Business Office offer "Reservar asesoramiento". It opens the specialist's Cal.com page
   with the name and email filled in. Until `calLink` is set in `data/forms.ts`, the button explains the calendar isn't connected yet.
 - **WhatsApp (quick form only):** after sending the quick form, the thank-you screen shows "¿Prefieres hablar ahora por WhatsApp?"
@@ -202,25 +205,29 @@ The site builds to plain static files in `dist/`, so any static host works (Netl
 - output directory: `dist`
 - Node version: 22
 
+Nothing has to be set on the host: the addresses are in `src/data/addresses.json`.
+
 **Now:** GitHub Pages (`.github/workflows/deploy.yml`). The workflow takes the address from the Pages settings,
-so the site works both at `ghotics.github.io/Peydro-Capital-Alliance` and on a custom domain without code changes.
+so it works in any GitHub account and repository, with or without a domain of its own.
 
-**Moving to the real domain** (e.g. `www.peydrocapitalalliance.com`):
+**Moving to another GitHub account, host or domain:** follow [docs/migration.md](docs/migration.md).
 
-1. At the domain provider, add a `CNAME` record: `www` → `ghotics.github.io`.
-2. GitHub → this repo → Settings → Pages → Custom domain: `www.peydrocapitalalliance.com` → Save, then tick "Enforce HTTPS".
-3. Run the deploy again (Actions → "Deploy site to GitHub Pages" → Run workflow). Links and the base path follow automatically.
-4. Tell the backend about the new address (CRM repo README, "Keys and settings"): `ALLOWED_ORIGINS` in Supabase and
-   `VITE_WEBSITE_URL` in the CRM, then download the campaign QR codes again — **only then print them**.
+### Automatic checks
+
+| When | What | File |
+| --- | --- | --- |
+| Every pull request, and before publishing | the site builds; links, forms and printed QR addresses are right | `npm run check:build` (`scripts/check-build.mjs`) |
+| After publishing, or with the "Run workflow" button | the whole forms flow online: pages, QR addresses, server, CRM, calendars, anti-spam. Saves nothing | `npm run check:flow` (`scripts/check-flow.mjs`) |
 
 ## Keys and switches that live in this repo
 
 | What | Where | Now |
 | --- | --- | --- |
-| Cal.com booking pages (one per specialist) | `calLink` in `src/data/forms.ts` (4 departments + Giza) | empty: the button says the calendar isn't connected |
-| "You'll receive a confirmation at…" line | `confirmationEmails` in `src/data/forms.ts` | `false`: turn on when confirmation emails are on in Supabase |
+| Cal.com booking pages (one per specialist) | `calLink` in `src/data/forms.ts` (4 departments + Giza) | all connected |
+| "You'll receive a confirmation at…" line | `confirmationEmails` in `src/data/forms.ts` | `true` |
 | Telegram listed on the privacy page | `telegramAlerts` in `src/data/forms.ts` | `true` since 2026-11-26 (Telegram alerts are on in Supabase, see the CRM repo's `docs/telegram-setup.md`) |
-| Backend address | `PUBLIC_INTAKE_URL` (build variable, optional) | the PCA Supabase project |
+| Addresses: this website, the server that saves the forms, the CRM (only for the check) | `src/data/addresses.json` | the PCA domain and Supabase project |
+| Host of the website, on the privacy page | `hosting` in `src/data/legal.ts` | GitHub |
 
 ## Before launch
 

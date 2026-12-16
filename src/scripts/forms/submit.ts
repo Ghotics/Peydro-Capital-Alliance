@@ -2,14 +2,12 @@
    supabase/functions/website-intake). It checks the data, saves the lead and returns its id.
      submitLead()    a finished form        -> POST …/website-intake/lead
      recordArrival() someone came in with a QR / link code -> POST …/website-intake/scan
-   The address can be changed with PUBLIC_INTAKE_URL at build time (e.g. a test project). */
+   The address is "intake" in src/data/addresses.json (PUBLIC_INTAKE_URL at build time wins, e.g. for a test project). */
+import { intake } from '../../data/addresses.json';
 import type { FormKind } from '../../data/forms';
 import type { Attribution } from './attribution';
 
-const INTAKE_URL = (
-  (import.meta.env.PUBLIC_INTAKE_URL as string | undefined) ||
-  'https://vocranrdldtamdcoulzi.supabase.co/functions/v1/website-intake'
-).replace(/\/+$/, '');
+const INTAKE_URL = ((import.meta.env.PUBLIC_INTAKE_URL as string | undefined) || intake).replace(/\/+$/, '');
 
 /** Give up after this long, so the visitor sees the error message instead of waiting forever. */
 const TIMEOUT_MS = 15_000;

@@ -24,6 +24,16 @@ export type PageKey = keyof typeof routes;
 /** Pages in the top bar, the phone / tablet menu and the footer (labels in src/i18n/ui.ts → nav). */
 export const mainNav = ['home', 'ecosystems', 'giza', 'about', 'contact'] as const satisfies readonly PageKey[];
 
+/** Addresses printed on QR codes and used in campaign links: the CRM builds them as  <site><address>?c=<code>
+    (FORM_PATH in src/lib/site.ts of the CRM repo). They must work for good, whatever happens to the pages:
+    if a form moves, keep a page here that sends visitors on with their code, as GizaPage.astro does.
+    scripts/check-build.mjs stops the build when one is missing or doesn't lead to its form. */
+export const campaignEntry = {
+  giza: '/giza/',
+  business_office: '/asesoramiento/',
+  quick: '/contacto-rapido/',
+} as const;
+
 /** Free advice for the users of a Business Office: its own circuit, Spanish only (src/pages/asesoramiento/). */
 export const advicePath = '/asesoramiento';
 

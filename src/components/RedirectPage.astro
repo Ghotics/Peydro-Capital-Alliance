@@ -15,7 +15,7 @@ interface Props {
 
 const { to, lang } = Astro.props;
 const target = url(pathFor(to, lang));
-const canonical = Astro.site ? new URL(target, Astro.site).href : target;
+const canonical = Astro.site ? new URL(`${target}/`, Astro.site).href : target;
 ---
 <!doctype html>
 <html lang={lang}>

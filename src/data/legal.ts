@@ -55,19 +55,23 @@ export interface Processor {
   safeguard?: Bilingual;
 }
 
-export const processors: Processor[] = [
-  {
-    name: 'GitHub, Inc.',
-    purpose: {
-      es: 'Alojamiento de esta web. Registra datos técnicos de la visita, como la dirección IP.',
-      en: 'Hosting of this website. It records technical data about the visit, such as the IP address.',
-    },
-    location: { es: 'Estados Unidos', en: 'United States' },
-    safeguard: {
-      es: 'Marco de Privacidad de Datos UE-EE. UU. (art. 45 RGPD) y cláusulas contractuales tipo',
-      en: 'EU-US Data Privacy Framework (art. 45 GDPR) and standard contractual clauses',
-    },
+/** Who hosts this website. CHANGE IT THE DAY THE SITE MOVES to another host (docs/migration.md): name, country and
+    safeguard are in the new host's data-processing agreement. Moving to another GitHub account is still GitHub. */
+const hosting: Processor = {
+  name: 'GitHub, Inc.',
+  purpose: {
+    es: 'Alojamiento de esta web. Registra datos técnicos de la visita, como la dirección IP.',
+    en: 'Hosting of this website. It records technical data about the visit, such as the IP address.',
   },
+  location: { es: 'Estados Unidos', en: 'United States' },
+  safeguard: {
+    es: 'Marco de Privacidad de Datos UE-EE. UU. (art. 45 RGPD) y cláusulas contractuales tipo',
+    en: 'EU-US Data Privacy Framework (art. 45 GDPR) and standard contractual clauses',
+  },
+};
+
+export const processors: Processor[] = [
+  hosting,
   {
     name: 'Supabase, Inc.',
     purpose: {
