@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+/* Two columns: heading left, text right (GIZA, Quiénes somos, Solicitar reunión) */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3.5rem;
+  align-items: start;
+
+  h2.title {
+    margin-bottom: 0;
+  }
+
+  .body {
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* the sentence that stands out */
+    .first {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.9vw, 1.35rem);
+      line-height: 1.5;
+    }
+  }
+
+  @include down($bp-lg) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

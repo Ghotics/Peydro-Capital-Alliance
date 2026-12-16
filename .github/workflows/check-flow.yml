@@ -1,0 +1,40 @@
+# "Does everything work where it is now?" Follows the forms flow online, from the QR codes to the CRM, without saving
+# anything (scripts/check-flow.mjs). Press "Run workflow" after any change of address, host, domain or account.
+# It also runs after each deploy, and on pull requests that touch the addresses (there it only reports).
+name: Check the forms flow
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Website to check (empty = "site" in src/data/addresses.json)'
+        required: false
+      crm:
+        description: 'CRM to check (empty = "crm" in src/data/addresses.json)'
+        required: false
+  workflow_call:
+  pull_request:
+    branches: [main]
+    paths:
+      - src/data/addresses.json
+      - scripts/check-flow.mjs
+      - .github/workflows/check-flow.yml
+
+permissions:
+  contents: read
+
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # drives the Chrome that GitHub's machines already have, to see if the anti-spam check accepts the domain
+      - run: npm install --no-save --no-audit --no-fund playwright-core
+      - run: node scripts/check-flow.mjs
+        env:
+          SITE_URL: ${{ inputs.site }}
+          CRM_URL: ${{ inputs.crm }}
+          REPORT_ONLY: ${{ github.event_name == 'pull_request' }}

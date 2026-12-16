@@ -1,0 +1,123 @@
+@use '../abstracts' as *;
+
+/* Cards with a gold header (components/CardArt.astro):
+     .cards > .card       three side by side (Inicio, Quiénes somos, Contacto)
+     .row-card            one per row, header on the left (Ecosistemas, GIZA) */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+
+  @include down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card,
+.row-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  /* opacity is listed so the scroll fade-in (.reveal) still works */
+  transition: opacity .9s var(--ease-out), transform .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease);
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 24px 50px -30px rgba(201, 162, 75, .5);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.6rem 1.7rem 1.8rem;
+
+  h3 {
+    font-size: 1.6rem;
+    margin: .55rem 0 .7rem;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  /* links line up at the bottom of cards of the same row */
+  .textlink {
+    margin-top: auto;
+    padding-top: 1.3rem;
+  }
+}
+
+.card-eyebrow {
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--gold-ink);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-top: auto;
+}
+
+.row-card {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+
+  + .row-card {
+    margin-top: 1.2rem;
+  }
+
+  .card-art {
+    min-height: 220px;
+
+    span {
+      font-size: 1.9rem;
+    }
+  }
+
+  .card-body {
+    justify-content: center;
+    padding: 2rem 2.4rem;
+
+    h3 {
+      font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+    }
+
+    p {
+      font-size: 1rem;
+      max-width: 66ch;
+    }
+
+    .textlink {
+      margin-top: 0;
+    }
+  }
+
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+
+    .card-art {
+      min-height: 130px;
+    }
+
+    .card-body {
+      padding: 1.6rem 1.5rem 1.7rem;
+    }
+  }
+}

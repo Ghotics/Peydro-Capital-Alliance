@@ -1,0 +1,89 @@
+---
+/* Ecosistemas / Ecosystems page layout, shared by both languages. Texts: src/i18n/pages/ecosystems.ts
+   Routes: src/pages/ecosistemas.astro (es) and src/pages/en/ecosystems.astro (en)
+   The three blocks have their own address: #business-office, #home-office, #personal (the home page links to them). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CardArt from '../CardArt.astro';
+import CtaBand from '../CtaBand.astro';
+import PageHero from '../PageHero.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import VisualPanel from '../VisualPanel.astro';
+import type { Lang } from '../../i18n/config';
+import { advicePath, pathFor } from '../../i18n/routes';
+import { ecosystems } from '../../i18n/pages/ecosystems';
+import { method } from '../../i18n/pages/method';
+import { ui } from '../../i18n/ui';
+import { url } from '../../utils/url';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ecosystems[lang];
+const { businessOffice: bo, homeOffice: ho, personal } = t.models;
+/* ?motivo=… chooses the reason in the form (src/scripts/forms/lead-form.ts) */
+const meeting = (topic: string) => `${url(pathFor('meeting', lang))}?motivo=${topic}#formulario`;
+---
+<BaseLayout lang={lang} page="ecosystems" title={t.title} description={t.description}>
+  <PageHero eyebrow={t.hero.eyebrow} lead={t.hero.lead} hint={ui[lang].keepScrolling}>
+    <Fragment set:html={t.hero.title} />
+    <VisualPanel slot="visual" lines={t.hero.visual} motif="network" />
+  </PageHero>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head wide reveal">
+        <span class="eyebrow">{t.models.eyebrow}</span>
+        <h2 class="title" set:html={t.models.title} />
+      </div>
+
+      <article class="row-card reveal" id="business-office">
+        <CardArt lines={bo.art} />
+        <div class="card-body">
+          <span class="card-eyebrow">{bo.eyebrow}</span>
+          <h3>{bo.title}</h3>
+          <p>{bo.text}</p>
+          <div class="card-links">
+            <a class="textlink" href={url(advicePath)} hreflang="es">{bo.advice} <span class="arrow">→</span></a>
+            <a class="textlink" href={meeting('business_office')}>{bo.meeting} <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="row-card reveal" id="home-office">
+        <CardArt lines={ho.art} />
+        <div class="card-body">
+          <span class="card-eyebrow">{ho.eyebrow}</span>
+          <h3>{ho.title}</h3>
+          <p>{ho.text}</p>
+          <a class="textlink" href={meeting('home_office')}>{ho.link} <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="row-card reveal" id="personal">
+        <CardArt lines={personal.art} />
+        <div class="card-body">
+          <span class="card-eyebrow">{personal.eyebrow}</span>
+          <h3>{personal.title}</h3>
+          <p>{personal.text}</p>
+          <a class="textlink" href={`${url(pathFor('contact', lang))}?motivo=general#formulario`}>{personal.link} <span class="arrow">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec alt-bg">
+    <div class="wrap">
+      <div class="sec-head wide reveal">
+        <span class="eyebrow">{t.process.eyebrow}</span>
+        <h2 class="title" set:html={t.process.title} />
+      </div>
+      <ProcessSteps steps={method[lang]} />
+    </div>
+  </section>
+
+  <CtaBand {...t.cta} href={pathFor('meeting', lang)} />
+
+  <script>import '../../scripts/pages/origin';</script>
+</BaseLayout>

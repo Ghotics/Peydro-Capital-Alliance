@@ -1,0 +1,27 @@
+---
+/* Closing call to action at the bottom of a page: the dark panel with the moving gold edge.
+     <CtaBand title="…" text="…" button="Solicitar reunión" href={pathFor('meeting', lang)} />
+   Styles: src/styles/components/_cta-band.scss */
+import { url } from '../utils/url';
+
+interface Props {
+  title: string;
+  text: string;
+  button: string;
+  /** Plain site path; the sub-folder is added here. */
+  href: string;
+}
+
+const { title, text, button, href } = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <a href={url(href)} class="btn btn-primary">{button} <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>

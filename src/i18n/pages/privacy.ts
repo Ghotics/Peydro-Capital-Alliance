@@ -11,7 +11,7 @@ const es = {
   lead: 'Qué datos recogemos con los formularios de esta web, para qué los usamos y qué derechos tienes. Explicado de forma sencilla.',
   translationNote: '',
   updated: 'Última actualización:',
-  intro: 'Esta política se aplica a los formularios de esta web: el de Giza, los de PCA Business Office, el de contacto rápido y el de contacto general. Cumple el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales («LOPDGDD»).',
+  intro: 'Esta política se aplica a los formularios de esta web: el de contacto, el de solicitud de reunión, el de planificación financiera (Giza), los de PCA Business Office, el de contacto rápido y el de consulta general. Cumple el Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, «RGPD») y la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales («LOPDGDD»).',
   summary: {
     title: 'En resumen',
     controller: 'Responsable',
@@ -35,14 +35,14 @@ const es = {
   s2: {
     title: '2. ¿Qué datos recogemos?',
     items: [
-      '<b>Los que escribes en el formulario:</b> nombre, apellidos, correo electrónico y teléfono. En los formularios de Business Office, también el edificio y el número de local. Además, la nota o el mensaje, si decides escribirlo.',
+      '<b>Los que escribes en el formulario:</b> nombre, apellidos, correo electrónico y teléfono. En los formularios de contacto y de solicitud de reunión, también el motivo y, si quieres, tu empresa u organización. En los de Business Office, el edificio y el número de local. Además, la nota o el mensaje, si decides escribirlo.',
       '<b>De dónde llegas:</b> el código de la campaña o del código QR por el que entras (por ejemplo, el de un cartel), la página del formulario y la fecha y hora del envío.',
       '<b>Si reservas una cita:</b> los datos que introduces en el calendario de reservas (nombre, correo, día, hora y modalidad de la reunión).',
       '<b>Si nos escribes por WhatsApp:</b> tu número, tu nombre de perfil y los mensajes de la conversación con PCA.',
       '<b>Datos técnicos de la visita:</b> tu dirección IP y el tipo de navegador, que registra el servicio que aloja la web (ver el punto 5).',
     ],
     after: [
-      'Los campos marcados con <b>*</b> son necesarios para atender tu solicitud: si no los rellenas, no podremos tramitarla. La nota es siempre opcional.',
+      'Los campos marcados con <b>*</b> son necesarios para atender tu solicitud: si no los rellenas, no podremos tramitarla. La nota es opcional, salvo el mensaje del formulario de contacto.',
       '<b>No te pedimos</b> datos de salud, ingresos, patrimonio ni documentos. Por favor, no los incluyas en la nota: si hacen falta más adelante, te los pediremos por un canal adecuado.',
     ],
   },
@@ -125,7 +125,7 @@ const en: typeof es = {
   lead: 'What data we collect through the forms on this website, what we use it for and what rights you have. Explained simply.',
   translationNote: 'This is an English translation of our Spanish privacy policy. If the two versions ever differ, the Spanish version prevails.',
   updated: 'Last updated:',
-  intro: 'This policy applies to the forms on this website: the Giza form, the PCA Business Office forms, the quick contact form and the general enquiry form. It complies with the General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR") and Spain\'s Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights ("LOPDGDD").',
+  intro: 'This policy applies to the forms on this website: the contact form, the meeting request form, the financial planning form (Giza), the PCA Business Office forms, the quick contact form and the general enquiry form. It complies with the General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR") and Spain\'s Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights ("LOPDGDD").',
   summary: {
     title: 'In short',
     controller: 'Controller',
@@ -149,14 +149,14 @@ const en: typeof es = {
   s2: {
     title: '2. What data do we collect?',
     items: [
-      '<b>What you type in the form:</b> first name, last name, email and phone number. In the Business Office forms, also the building and unit number. And the note or message, if you choose to write one.',
+      '<b>What you type in the form:</b> first name, last name, email and phone number. In the contact and meeting request forms, also the reason and, if you like, your company or organisation. In the Business Office forms, the building and unit number. And the note or message, if you choose to write one.',
       '<b>Where you come from:</b> the campaign or QR code you came through (for example, one on a poster), the form page, and the date and time it was sent.',
       '<b>If you book an appointment:</b> the details you enter in the booking calendar (name, email, day, time and type of meeting).',
       '<b>If you write to us on WhatsApp:</b> your number, your profile name and the messages in your conversation with PCA.',
       '<b>Technical data about the visit:</b> your IP address and browser type, recorded by the service that hosts the website (see section 5).',
     ],
     after: [
-      "Fields marked with <b>*</b> are needed to handle your request: if you don't fill them in, we can't process it. The note is always optional.",
+      "Fields marked with <b>*</b> are needed to handle your request: if you don't fill them in, we can't process it. The note is optional, except for the message in the contact form.",
       "<b>We don't ask for</b> health, income, wealth or document details. Please don't include them in the note: if they're needed later, we'll ask for them through a suitable channel.",
     ],
   },

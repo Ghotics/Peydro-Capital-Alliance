@@ -14,8 +14,10 @@ interface Props {
 }
 
 const { title, description, noindex = false, alternates = [] } = Astro.props;
-/* hreflang links must be full addresses, so they're only added when the site address is known (on GitHub Pages) */
-const absolute = (path: string) => (Astro.site ? new URL(url(path), Astro.site).href : null);
+/* Search engines need full addresses, ending in "/" as the pages are served. The site's address comes from
+   src/data/addresses.json, so after a move these links point to the new one by themselves. */
+const absolute = (path: string) => (Astro.site ? new URL(`${url(path).replace(/\/$/, '')}/`, Astro.site).href : null);
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : null;
 const langLinks = alternates.map((a) => ({ ...a, href: absolute(a.path) })).filter((a) => a.href);
 const defaultLink = langLinks.find((a) => a.lang === 'es');
 ---
@@ -24,6 +26,7 @@ const defaultLink = langLinks.find((a) => a.lang === 'es');
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
+{canonical && <link rel="canonical" href={canonical} />}
 {langLinks.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
 {defaultLink && <link rel="alternate" hreflang="x-default" href={defaultLink.href} />}
 <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />

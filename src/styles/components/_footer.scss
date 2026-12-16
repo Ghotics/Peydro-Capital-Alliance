@@ -11,11 +11,11 @@
 
 .foot-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 2rem;
   margin-bottom: 3rem;
 
-  h5 {
+  .foot-title {
     font-family: var(--font-ui);
     font-size: .75rem;
     letter-spacing: .16em;
@@ -38,7 +38,7 @@
   }
 
   @include down($bp-lg) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.4fr 1fr 1fr;
   }
 
   @include down($bp-sm) {

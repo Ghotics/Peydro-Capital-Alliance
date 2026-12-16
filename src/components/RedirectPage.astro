@@ -1,0 +1,32 @@
+---
+/* A page that was retired: sends visitors (and search engines) to the page that replaces it.
+   GitHub Pages can't answer with a real 301, so this is the nearest thing: an instant refresh plus a canonical link,
+   which Google treats as a permanent move. On a host with redirects, replace these pages with 301 rules.
+     <RedirectPage to="ecosystems" lang="es" /> */
+import type { Lang } from '../i18n/config';
+import { pathFor, type PageKey } from '../i18n/routes';
+import { site } from '../data/site';
+import { url } from '../utils/url';
+
+interface Props {
+  to: PageKey;
+  lang: Lang;
+}
+
+const { to, lang } = Astro.props;
+const target = url(pathFor(to, lang));
+const canonical = Astro.site ? new URL(`${target}/`, Astro.site).href : target;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <a href={target}>{site.name} →</a>
+  </body>
+</html>

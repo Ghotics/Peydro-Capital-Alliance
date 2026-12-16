@@ -1,45 +1,79 @@
 ---
-/* Form 1 · Giza — the site's contact form, in both languages ("Contactar" / "Get in touch" open it).
-   Financial planning form for Irene: contact details (one step) → optional booking.
-   QR codes can point here too: add ?c=<code> to the link to track each one.
-   Texts: src/i18n/pages/giza.ts (page) and src/i18n/forms.ts (form card)
-   Booking settings: src/data/forms.ts (giza) · Behaviour: src/scripts/forms/lead-form.ts
-   Routes: src/pages/giza.astro (es) and src/pages/en/giza.astro (en). Styles: src/styles/components/_lead-form.scss
-   Whatever the language, the form saves exactly the same fields. */
+/* GIZA page layout (individual alliances), shared by both languages. Texts: src/i18n/pages/giza.ts
+   Routes: src/pages/giza.astro (es) and src/pages/en/giza.astro (en)
+
+   Until December 2026 this address was Irene's form, and the GIZA campaign links and QR codes already handed out
+   (made by the CRM: /giza/?c=<code>) still open it. Anyone arriving with a campaign code is sent straight to
+   the form at its new address, code included, so those links keep working. */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FormAside from '../forms/FormAside.astro';
-import LeadForm from '../forms/LeadForm.astro';
-import { giza } from '../../data/forms';
+import CardArt from '../CardArt.astro';
+import CtaBand from '../CtaBand.astro';
+import PageHero from '../PageHero.astro';
+import ProcessSteps from '../ProcessSteps.astro';
+import VisualPanel from '../VisualPanel.astro';
 import type { Lang } from '../../i18n/config';
-import { gizaPage } from '../../i18n/pages/giza';
+import { pathFor } from '../../i18n/routes';
+import { giza } from '../../i18n/pages/giza';
+import { ui } from '../../i18n/ui';
+import { url } from '../../utils/url';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const t = gizaPage[lang];
+const t = giza[lang];
+const contact = `${url(pathFor('contact', lang))}?motivo=giza#formulario`;
+const toForm = `if (new URLSearchParams(location.search).get('c')) location.replace(${JSON.stringify(`${url(pathFor('planning', lang))}/`)} + location.search);`;
 ---
 <BaseLayout lang={lang} page="giza" title={t.title} description={t.description}>
-  <section class="form-page">
-    <div class="ph-bg" aria-hidden="true"><div class="ph-orb one"></div><div class="ph-orb two"></div></div>
+  <script is:inline slot="head" set:html={toForm} />
+  <PageHero eyebrow={t.hero.eyebrow} lead={t.hero.lead} hint={ui[lang].keepScrolling}>
+    <Fragment set:html={t.hero.title} />
+    <VisualPanel slot="visual" lines={t.hero.visual} motif="pair" />
+  </PageHero>
+
+  <section class="sec">
     <div class="wrap">
-      <span class="form-badge">{t.badge}</span>
-      <div class="form-shell">
-        <FormAside eyebrow={t.eyebrow} title={t.heading} text={t.description} perks={t.perks} />
-        <div class="form-card">
-          <LeadForm
-            kind="giza"
-            lang={lang}
-            intro={t.intro}
-            booking
-            calLink={giza.calLink}
-            bookingWith={giza.specialist}
-          />
-        </div>
+      <div class="sec-head wide reveal">
+        <span class="eyebrow">{t.kinds.eyebrow}</span>
+        <h2 class="title" set:html={t.kinds.title} />
       </div>
+      {t.kinds.items.map((item) => (
+        <article class="row-card reveal">
+          <CardArt lines={[item.art]} />
+          <div class="card-body">
+            <span class="card-eyebrow">{item.eyebrow}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <a class="textlink" href={contact}>{t.kinds.link} <span class="arrow">→</span></a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
-  <script>import '../../scripts/forms/lead-form';</script>
+  <section class="sec alt-bg">
+    <div class="wrap">
+      <div class="sec-head wide reveal">
+        <span class="eyebrow">{t.process.eyebrow}</span>
+        <h2 class="title" set:html={t.process.title} />
+      </div>
+      <ProcessSteps steps={t.process.steps} />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two-col reveal">
+      <div>
+        <span class="eyebrow">{t.fields.eyebrow}</span>
+        <h2 class="title" set:html={t.fields.title} />
+      </div>
+      <div class="body"><p class="first">{t.fields.text}</p></div>
+    </div>
+  </section>
+
+  <CtaBand {...t.cta} href={`${pathFor('meeting', lang)}?motivo=giza`} />
+
+  <script>import '../../scripts/pages/origin';</script>
 </BaseLayout>

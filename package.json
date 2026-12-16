@@ -11,6 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:build": "node scripts/check-build.mjs",
+    "check:flow": "node scripts/check-flow.mjs",
     "astro": "astro"
   },
   "dependencies": {

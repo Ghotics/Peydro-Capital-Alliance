@@ -1,15 +1,12 @@
-# Builds the Astro site and publishes it to GitHub Pages.
-# - push to main      → build + publish
-# - pull request      → build only (catches errors before merging)
-# - Actions tab       → "Run workflow" to publish by hand
+# Builds the site, checks it and publishes it to GitHub Pages on every push to main (or from the Actions tab).
 #
-# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# One-time setup in each GitHub account: repo Settings → Pages → Source: "GitHub Actions", then the custom domain.
+# Moving to another host? Delete this file there: any host only needs "npm run build" and the folder "dist".
+# See docs/migration.md.
 name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -19,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: true
 
 jobs:
@@ -34,33 +31,20 @@ jobs:
         with:
           node-version: 22
 
+      # Tells the build where the site lives: the custom domain, or <account>.github.io/<repository> without one.
       - name: Read GitHub Pages settings
         id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        run: npm ci
 
-      - name: Build
-        run: npm run build
+      # Nothing is published if a link, a form or a QR address is broken.
+      - name: Build and check
+        run: npm run build && npm run check:build
         env:
-          # e.g. https://ghotics.github.io and /Peydro-Capital-Alliance (empty with a custom domain)
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-
-      # Fails the build if a page links to "/something" without the sub-folder
-      # (internal links must use url() from src/utils/url.ts).
-      - name: Check internal links
-        if: steps.pages.outputs.base_path != ''
-        env:
-          BASE: ${{ steps.pages.outputs.base_path }}
-        run: |
-          links=$(grep -rhoE '(href|src)="/[^"]*"' dist --include=*.html | sort -u)
-          echo "$links"
-          bad=$(echo "$links" | grep -v "=\"$BASE/" || true)
-          if [ -n "$bad" ]; then echo "::error::Links missing $BASE:"; echo "$bad"; exit 1; fi
-          echo "All internal links start with $BASE"
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
@@ -68,7 +52,6 @@ jobs:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -78,3 +61,8 @@ jobs:
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # The published site, checked from outside: pages, QR addresses, server, CRM, calendars, anti-spam.
+  flow:
+    needs: deploy
+    uses: ./.github/workflows/check-flow.yml

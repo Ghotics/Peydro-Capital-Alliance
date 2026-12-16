@@ -35,10 +35,10 @@ export const regulatory: Record<'insurance' | 'investment', Bilingual> = {
 };
 
 /** Last time the legal notice, terms or disclosures changed. Update both languages when they do. */
-export const legalUpdated: Bilingual = { es: '17 de noviembre de 2026', en: '17 November 2026' };
+export const legalUpdated: Bilingual = { es: '16 de diciembre de 2026', en: '16 December 2026' };
 
 /** Last time the privacy text changed. Update it (both languages) whenever the policy changes. */
-export const privacyUpdated: Bilingual = { es: '11 de diciembre de 2026', en: '11 December 2026' };
+export const privacyUpdated: Bilingual = { es: '16 de diciembre de 2026', en: '16 December 2026' };
 
 /** How long leads that never become clients are kept after the last contact. */
 export const leadRetention: Bilingual = { es: '12 meses', en: '12 months' };
@@ -55,19 +55,23 @@ export interface Processor {
   safeguard?: Bilingual;
 }
 
-export const processors: Processor[] = [
-  {
-    name: 'GitHub, Inc.',
-    purpose: {
-      es: 'Alojamiento de esta web. Registra datos técnicos de la visita, como la dirección IP.',
-      en: 'Hosting of this website. It records technical data about the visit, such as the IP address.',
-    },
-    location: { es: 'Estados Unidos', en: 'United States' },
-    safeguard: {
-      es: 'Marco de Privacidad de Datos UE-EE. UU. (art. 45 RGPD) y cláusulas contractuales tipo',
-      en: 'EU-US Data Privacy Framework (art. 45 GDPR) and standard contractual clauses',
-    },
+/** Who hosts this website. CHANGE IT THE DAY THE SITE MOVES to another host (docs/migration.md): name, country and
+    safeguard are in the new host's data-processing agreement. Moving to another GitHub account is still GitHub. */
+const hosting: Processor = {
+  name: 'GitHub, Inc.',
+  purpose: {
+    es: 'Alojamiento de esta web. Registra datos técnicos de la visita, como la dirección IP.',
+    en: 'Hosting of this website. It records technical data about the visit, such as the IP address.',
   },
+  location: { es: 'Estados Unidos', en: 'United States' },
+  safeguard: {
+    es: 'Marco de Privacidad de Datos UE-EE. UU. (art. 45 RGPD) y cláusulas contractuales tipo',
+    en: 'EU-US Data Privacy Framework (art. 45 GDPR) and standard contractual clauses',
+  },
+};
+
+export const processors: Processor[] = [
+  hosting,
   {
     name: 'Supabase, Inc.',
     purpose: {

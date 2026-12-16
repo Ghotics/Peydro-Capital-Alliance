@@ -1,15 +1,25 @@
-/* Closing call to action: a box with a rotating gold border (Home, Quiénes somos, Crecimiento compuesto) */
+@use '../abstracts' as *;
+
+/* Closing call to action: the dark panel of the form pages with the moving gold edge (components/CtaBand.astro) */
 .cta-band {
-  padding: clamp(4rem, 10vh, 7rem) 0;
+  padding: clamp(3.5rem, 8vh, 6rem) 0;
 }
 
 .cta-box {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem 4rem;
   border-radius: 24px;
-  padding: clamp(2.5rem, 6vw, 5rem);
-  text-align: center;
+  padding: clamp(2.2rem, 5vw, 4rem);
   overflow: hidden;
-  background: var(--surface);
+  color: #fbf7ee;
+  background: linear-gradient(165deg, #2a2216 0%, #14110b 55%, #0c0a07 100%);
+
+  @include dark {
+    background: linear-gradient(165deg, var(--surface-2), var(--surface));
+  }
 
   &::before {
     content: "";
@@ -26,13 +36,23 @@
   }
 
   h2 {
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    max-width: 22ch;
   }
 
   p {
-    color: var(--muted);
-    max-width: 46ch;
-    margin: 1rem auto 2rem;
+    color: rgba(244, 239, 228, .78);
+    margin-top: .9rem;
+    max-width: 52ch;
+  }
+
+  .btn {
+    flex: none;
+  }
+
+  @include down($bp-md) {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

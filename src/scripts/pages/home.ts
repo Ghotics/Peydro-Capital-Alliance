@@ -1,4 +1,5 @@
-/* Home page: headline entrance, drifting background, scroll cue. */
+/* Home page: headline entrance and drifting background. */
+import './origin';
 import { prefersReducedMotion } from '../utils/motion';
 import { onScrollFrame } from '../utils/scroll';
 
@@ -24,8 +25,3 @@ if (!reduced && orbs.length) {
     });
   });
 }
-
-/* ---------- "Scroll" button at the bottom of the hero ---------- */
-document.getElementById('scrollCue')?.addEventListener('click', () => {
-  window.scrollTo({ top: window.innerHeight * 0.9, behavior: reduced ? 'auto' : 'smooth' });
-});

@@ -1,0 +1,19 @@
+---
+/* Numbered steps side by side (one under the other on phones): "01 Nos integramos…"
+     <ProcessSteps steps={method[lang]} />   Styles: src/styles/components/_process.scss */
+
+interface Props {
+  steps: { title: string; text: string }[];
+}
+
+const { steps } = Astro.props;
+---
+<ol class="process">
+  {steps.map((step, i) => (
+    <li class="reveal" data-delay={i || undefined}>
+      <span class="process-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <h3>{step.title}</h3>
+      <p>{step.text}</p>
+    </li>
+  ))}
+</ol>

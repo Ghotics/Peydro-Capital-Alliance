@@ -1,5 +1,7 @@
 ---
-/* Site footer. Styles: src/styles/components/_footer.scss */
+/* Site footer, the same on every page. Styles: src/styles/components/_footer.scss
+   "Política de cookies" opens the cookies section of the privacy policy: the site only keeps two
+   preferences (palette and language), so there is no separate page. */
 import Brand from './Brand.astro';
 import { site } from '../data/site';
 import type { Lang } from '../i18n/config';
@@ -23,26 +25,22 @@ const year = new Date().getFullYear();
         <Brand lang={lang} />
         <p>{f.tagline}</p>
       </div>
-      <div>
-        <h5>{f.firm}</h5>
+      <nav aria-label={f.site}>
+        <h2 class="foot-title">{f.site}</h2>
         {mainNav.map((key) => <a href={url(pathFor(key, lang))}>{t.nav[key]}</a>)}
-      </div>
-      <div>
-        <h5>{f.company}</h5>
-        <a href={url(pathFor('giza', lang))}>{f.contact}</a>
-        <a href={url(pathFor('giza', lang))}>{t.investorLogin}</a>
-        <a href={url(pathFor('home', lang))}>{f.home}</a>
-      </div>
-      <div>
-        <h5>{f.legal}</h5>
+        <a href={url(pathFor('meeting', lang))}>{t.meeting}</a>
+      </nav>
+      <nav aria-label={f.legal}>
+        <h2 class="foot-title">{f.legal}</h2>
         <a href={url(pathFor('legalNotice', lang))}>{f.legalNotice}</a>
-        <a href={url(pathFor('terms', lang))}>{f.terms}</a>
         <a href={url(pathFor('privacy', lang))}>{f.privacy}</a>
+        <a href={`${url(pathFor('privacy', lang))}#cookies`}>{f.cookies}</a>
+        <a href={url(pathFor('terms', lang))}>{f.terms}</a>
         <a href={url(pathFor('disclosures', lang))}>{f.disclosures}</a>
-      </div>
+      </nav>
     </div>
     <div class="foot-bottom">
-      <span>© {year} {site.name}.</span>
+      <span>© {year} {site.name}</span>
       <a href="#top" class="to-top">{f.toTop}</a>
     </div>
   </div>

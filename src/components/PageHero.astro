@@ -4,6 +4,8 @@
      <PageHero eyebrow="Quiénes somos" lead="…" meta={[{ value: '5', label: 'Áreas' }]}>
        Judgment, alignment, <span class="serif-em">time</span>.
      </PageHero>
+   With something in slot="visual" (VisualPanel or a photo) the hero has two columns: text left, visual right.
+   slot="extra" goes under the buttons.
    Styles: src/styles/components/_page-hero.scss */
 
 interface Props {
@@ -11,7 +13,7 @@ interface Props {
   lead: string;
   /** Small figures under the intro, e.g. { value: '7yr', label: 'Avg. hold' } */
   meta?: { value: string; label: string }[];
-  /** Text next to the line at the bottom of the hero. */
+  /** Text next to the line at the bottom of the hero ('' = no line). */
   hint?: string;
   /** Shorter hero (used on 404 and legal pages). */
   compact?: boolean;
@@ -21,21 +23,26 @@ interface Props {
 
 const { eyebrow, lead, meta = [], hint = 'Sigue leyendo', compact = false, id } = Astro.props;
 const hasActions = Astro.slots.has('actions');
+const hasVisual = Astro.slots.has('visual');
 ---
-<section class:list={['page-hero', { compact }]} id={id}>
+<section class:list={['page-hero', { compact, split: hasVisual }]} id={id}>
   <div class="ph-bg" aria-hidden="true"><div class="ph-orb one"></div><div class="ph-orb two"></div></div>
-  <div class="wrap ph-load">
-    <span class="eyebrow">{eyebrow}</span>
-    <h1><slot /></h1>
-    <p class="ph-lead">{lead}</p>
-    {meta.length > 0 && (
-      <div class="ph-meta">
-        {meta.map((m) => (
-          <div class="m"><div class="mv">{m.value}</div><div class="ml">{m.label}</div></div>
-        ))}
-      </div>
-    )}
-    {hasActions && <div class="ph-actions"><slot name="actions" /></div>}
+  <div class="wrap">
+    <div class="ph-load">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1><slot /></h1>
+      <p class="ph-lead">{lead}</p>
+      {meta.length > 0 && (
+        <div class="ph-meta">
+          {meta.map((m) => (
+            <div class="m"><div class="mv">{m.value}</div><div class="ml">{m.label}</div></div>
+          ))}
+        </div>
+      )}
+      {hasActions && <div class="ph-actions"><slot name="actions" /></div>}
+      <slot name="extra" />
+    </div>
+    {hasVisual && <div class="ph-visual"><slot name="visual" /></div>}
   </div>
-  <div class="scroll-hint" aria-hidden="true"><span>{hint}</span><span class="ln"></span></div>
+  {hint && <div class="scroll-hint" aria-hidden="true"><span>{hint}</span><span class="ln"></span></div>}
 </section>

@@ -2,11 +2,14 @@
 /* Form 3 · Quick — /contacto-rapido
    A very short form reached ONLY through outside links (ads, partners, social posts): it is not in the
    site menu and is hidden from search engines. No booking step.
-   TEMPLATE: the final fields may still change. Add ?c=<code> to each link to know which one brought the lead. */
+   Add ?c=<code> to each link to know which one brought the lead. Campaigns listed in quickBanners (src/data/forms.ts),
+   like "salud" and "autonomos", show their own banner instead of the dark panel. */
 import FunnelLayout from '../layouts/FunnelLayout.astro';
 import FormAside from '../components/forms/FormAside.astro';
+import CampaignBanner from '../components/forms/CampaignBanner.astro';
 import LeadForm from '../components/forms/LeadForm.astro';
-import { quick } from '../data/forms';
+import { quick, quickBanners } from '../data/forms';
+import '../styles/pages/contacto-rapido.scss';
 ---
 <FunnelLayout title="Contacto" description={quick.description}>
   <section class="form-page">
@@ -15,6 +18,20 @@ import { quick } from '../data/forms';
       <span class="form-badge">Contacto rápido</span>
       <div class="form-shell">
         <FormAside eyebrow={quick.eyebrow} title={quick.title} text={quick.description} perks={quick.perks} />
+        {quickBanners.map((banner) => <CampaignBanner banner={banner} />)}
+        {/* Runs before the page is painted, so the panel never flashes first. Pictures that stay hidden are not downloaded. */}
+        <script is:inline>
+          (function () {
+            var code = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
+            document.querySelectorAll('[data-campaign]').forEach(function (banner) {
+              var name = banner.getAttribute('data-campaign');
+              if (code !== name && code.indexOf(name + '-') !== 0) return;
+              banner.hidden = false;
+              banner.querySelector('img').loading = 'eager';
+              banner.parentElement.classList.add('with-campaign');
+            });
+          })();
+        </script>
         <div class="form-card">
           <LeadForm
             kind="quick"

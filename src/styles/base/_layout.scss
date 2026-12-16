@@ -31,20 +31,21 @@ section {
 
 .sec-head {
   max-width: 640px;
-  margin-bottom: 3.5rem;
-}
+  margin-bottom: 3rem;
 
-/* helpers used on sections */
-.flush-top {
-  padding-top: 0;
+  /* long headings: one line on wide screens */
+  &.wide {
+    max-width: none;
+  }
 }
 
 .alt-bg {
   background: var(--bg-2);
 }
 
-.mt-link {
-  margin-top: 1.4rem;
+/* places a link can jump to: keep them clear of the fixed top bar */
+[id] {
+  scroll-margin-top: 88px;
 }
 
 /* text only screen readers read out (e.g. the label of a group of tick boxes) */
