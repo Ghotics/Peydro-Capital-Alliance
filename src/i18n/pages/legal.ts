@@ -125,7 +125,7 @@ const es: Record<LegalDocKey, LegalDoc> & { updated: string; translationNote: st
         title: '2. Qué puedes hacer en la web',
         items: [
           'Informarte sobre PCA y sus servicios.',
-          'Pedir que te contactemos, con los formularios de Giza, PCA Business Office, contacto rápido y consulta general.',
+          'Pedir que te contactemos, con los formularios de contacto, solicitud de reunión, planificación financiera (Giza), PCA Business Office, contacto rápido y consulta general.',
           'Reservar una primera reunión con el especialista del área que te interesa.',
         ],
         after: [
@@ -203,7 +203,6 @@ const es: Record<LegalDocKey, LegalDoc> & { updated: string; translationNote: st
         items: [
           '<b>Puedes perder dinero.</b> El valor de una inversión puede bajar además de subir, y podrías recuperar menos de lo que invertiste.',
           '<b>Las rentabilidades pasadas no garantizan las futuras.</b>',
-          '<b>Las simulaciones son hipotéticas.</b> Los ejemplos de crecimiento compuesto de esta web usan rentabilidades supuestas y constantes para explicar una idea; no son una previsión ni una promesa, y no incluyen comisiones, impuestos ni inflación salvo que se diga.',
           'Algunos productos pueden ser difíciles de vender rápidamente (riesgo de liquidez) o depender de otras monedas (riesgo de cambio).',
           'La fiscalidad depende de tu situación personal y puede cambiar.',
         ],
@@ -337,7 +336,7 @@ const en: typeof es = {
         title: '2. What you can do on the website',
         items: [
           'Learn about PCA and its services.',
-          'Ask us to contact you, using the Giza, PCA Business Office, quick contact and general enquiry forms.',
+          'Ask us to contact you, using the contact, meeting request, financial planning (Giza), PCA Business Office, quick contact and general enquiry forms.',
           'Book a first meeting with the specialist for the area you are interested in.',
         ],
         after: [
@@ -413,7 +412,6 @@ const en: typeof es = {
         items: [
           '<b>You can lose money.</b> The value of an investment can go down as well as up, and you could get back less than you put in.',
           '<b>Past performance is not a guide to future returns.</b>',
-          "<b>Simulations are hypothetical.</b> The compound growth examples on this website use assumed, constant returns to explain an idea; they aren't a forecast or a promise, and don't include fees, taxes or inflation unless stated.",
           'Some products can be hard to sell quickly (liquidity risk) or depend on other currencies (currency risk).',
           'Tax treatment depends on your personal situation and can change.',
         ],

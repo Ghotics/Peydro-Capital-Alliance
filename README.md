@@ -1,10 +1,13 @@
-# Peydro Capital Alliance — website
+# Peydró Capital Alliance — website
 
-Public website for Peydro Capital Alliance (PCA), built with [Astro](https://astro.build) and SCSS.
-Three pages in **Spanish (main) and English** — Inicio, Quiénes somos, Crecimiento compuesto de redes — plus a 404 page, an ES / EN switch, a Gold / Dark palette switch, and a phone menu.
-Every "Contactar" / "Get in touch" / "Solicitar reunión" button leads to the Giza form, in the visitor's language — the only form linked from the site.
-See [Languages](#languages-es--en).
-It also holds the three lead forms (Giza, Business Office, quick form) — see [Lead forms](#lead-forms).
+Public website for Peydró Capital Alliance (PCA), built with [Astro](https://astro.build) and SCSS.
+Six pages in **Spanish (main) and English** — Inicio, Ecosistemas, GIZA, Quiénes somos, Contacto, Solicitar reunión — plus the legal pages and a 404 page, an ES / EN switch, a light / dark switch, and a phone menu.
+The Spanish texts are the literal ones of PCA's specification of December 2026 ("PCA Web · Especificación definitiva"): check it before changing them.
+"Solicitar reunión" buttons lead to `/solicitar-reunion`, "Contactar" to `/contacto`. Business Office users have their own circuit in `/asesoramiento`.
+See [Languages](#languages-es--en) and [Forms](#forms).
+
+> **Rules from PCA's specification.** Never mention OPUS, NEXUS, LOGOS, PCA OS or investor access. GIZA is a line of individual alliances, not an ecosystem.
+> Home Office is "en desarrollo" and the personal line is "futuro". Don't show phones, emails, addresses, staff photos or partners' names until PCA validates them.
 
 > **Company details pending.** The legal pages show PCA's legal name, NIF, address, registry and regulatory status highlighted until they are filled in (`src/data/legal.ts`).
 > The CRM is a separate application and is **not** part of this repository.
@@ -28,44 +31,52 @@ public/                    files served as-is (favicon…)
 src/
 ├─ pages/                  one file = one page; the file name is the URL
 │  ├─ index.astro          /                          ┐
-│  ├─ quienes-somos.astro  /quienes-somos             │ Spanish: tiny files that render
-│  ├─ crecimiento-compuesto.astro /crecimiento-compuesto ┘ components/pages/*.astro with lang="es"
-│  ├─ en/                  /en, /en/about, /en/compound-growth, /en/giza, /en/privacy, /en/not-found
-│  ├─ giza.astro           /giza                      Form 1 ("Contactar" / "Solicitar reunión"); English: /en/giza
-│  ├─ privacidad.astro     /privacidad                privacy policy (all forms link here); English: /en/privacy
-│  ├─ asesoramiento/       Form 2, QR only (hidden)
+│  ├─ ecosistemas.astro    /ecosistemas               │ Spanish: tiny files that render
+│  ├─ giza.astro           /giza                      │ components/pages/*.astro with lang="es"
+│  ├─ quienes-somos.astro  /quienes-somos             │
+│  ├─ contacto.astro       /contacto                  │
+│  ├─ solicitar-reunion.astro /solicitar-reunion      ┘
+│  ├─ en/                  /en, /en/ecosystems, /en/giza, /en/about, /en/contact, /en/request-meeting…
+│  ├─ planificacion-financiera.astro                  Irene's form (GIZA campaign links, hidden)
+│  ├─ asesoramiento/       Business Office (hidden from the menu and Google)
 │  │  ├─ index.astro       /asesoramiento             landing + department picker
 │  │  └─ [area].astro      /asesoramiento/<area>      one page per department
-│  ├─ contacto-rapido.astro /contacto-rapido          Form 3, outside links only (hidden)
+│  ├─ contacto-rapido.astro /contacto-rapido          quick form, outside links only (hidden)
+│  ├─ crecimiento-compuesto.astro                     retired: sends visitors to /ecosistemas
+│  ├─ privacidad, aviso-legal, terminos, informacion-regulatoria
 │  └─ 404.astro            shown for unknown addresses (sends English visitors to /en/not-found)
 ├─ layouts/
 │  ├─ BaseLayout.astro     <head>, top bar, menu, footer — shared by the site pages
 │  └─ FunnelLayout.astro   lighter frame for the QR-only pages (no menu, not in Google)
 ├─ components/             pieces used on several pages
 │  ├─ Header.astro         top bar + phone/tablet menu
+│  ├─ VisualPanel.astro    gold panel with a line drawing, on the right of each first view
+│  ├─ CardArt.astro        small gold header of the cards
+│  ├─ ProcessSteps.astro   numbered steps 01–04
+│  ├─ CtaBand.astro        dark closing box with a button
 │  ├─ Footer.astro
 │  ├─ PageHero.astro       the "first view" at the top of inner pages
 │  ├─ SiteHead.astro       everything inside <head>
-│  ├─ Brand.astro          logo + name
+│  ├─ Brand.astro          logo (typed placeholder until the official SVG arrives)
 │  ├─ ThemeToggle.astro    Gold ⇄ Dark switch
 │  ├─ LangSwitch.astro     ES / EN switch
-│  ├─ pages/               the layout of each translated page (HomePage, AboutPage, GrowthPage…)
-│  ├─ forms/               LeadForm (the form card), FormAside (dark side panel), PrivacyNotice, FormIcon
+│  ├─ pages/               the layout of each translated page (HomePage, EcosystemsPage, GizaPage…)
+│  ├─ forms/               LeadForm and InquiryForm (the form cards), FormAside (dark side panel), CampaignBanner, PrivacyNotice, FormIcon
 │  └─ legal/               Fill (highlights details still to fill in)
 ├─ i18n/                  languages
 │  ├─ config.ts            the languages (Spanish is the main one)
 │  ├─ routes.ts            the address of each page in each language + which pages are in the menu
 │  ├─ ui.ts                shared texts: menu, buttons, footer, palette switch
 │  └─ pages/               the texts of each page, Spanish and English side by side
+├─ assets/banners/         PCA's campaign pictures (Business Office, Salud, Autónomos)
 ├─ data/
-│  ├─ site.ts              firm name, emails, where "Contactar" points
+│  ├─ site.ts              firm name
 │  ├─ forms.ts             form settings: departments, buildings, booking links
 │  └─ legal.ts             company details, providers and retention for the privacy page
 ├─ scripts/                browser TypeScript
 │  ├─ site.ts              runs on every page (palette, menu, scroll effects)
 │  ├─ global/              …its parts
-│  ├─ pages/               one file per page (headline entrance, the process line…)
-│  ├─ components/          shared behaviour (the process line on Quiénes somos and Crecimiento compuesto)
+│  ├─ pages/               one file per page (headline entrance, campaign codes…)
 │  ├─ forms/               lead forms: steps + checks, QR code tracking, sending
 │  └─ utils/
 └─ styles/                 SCSS
@@ -82,7 +93,10 @@ src/
 | --- | --- |
 | Change page text (either language) | `src/i18n/pages/<page>.ts` — the Spanish text first, the English below it |
 | Change menu, button or footer text | `src/i18n/ui.ts` |
-| Change the firm name or emails | `src/data/site.ts` |
+| Change the firm name | `src/data/site.ts` |
+| Put the official logo | `src/components/Brand.astro` and `public/favicon.svg` |
+| Change or add a campaign banner of the quick form | `quickBanners` in `src/data/forms.ts` + a picture in `src/assets/banners/` |
+| Change the reasons of the contact / meeting forms | `inquiryTopics` in `src/data/forms.ts`, labels in `src/i18n/forms.ts` |
 | Change which pages are in the menu, or a page's address | `src/i18n/routes.ts` |
 | Change colours or fonts | `src/styles/base/_tokens.scss` |
 | Change a screen-size breakpoint | `src/styles/abstracts/_variables.scss` |
@@ -120,11 +134,11 @@ src/
 ## Languages (ES / EN)
 
 - **Spanish is the main language**: its pages have no prefix (`/quienes-somos`). English pages live under `/en/` (`/en/about`).
-- The **ES / EN switch** (top bar from 760px up, and in the phone menu) opens the same page in the other language, using `src/i18n/routes.ts`. On pages that only exist in Spanish (Giza, privacy, Business Office) it leads to the English home page.
+- The **ES / EN switch** (top bar from 760px up, and in the phone menu) opens the same page in the other language, using `src/i18n/routes.ts`. Pages that only exist in Spanish (Business Office, quick form) have no switch.
 - Each page tells search engines about its other-language version (`hreflang` links in `<head>`), once the site address is known (on GitHub Pages).
-- **The language never changes by itself:** every link, button and form on an English page leads to English pages (`/en/giza`, `/en/privacy`…), and the same for Spanish.
+- **The language never changes by itself:** every link, button and form on an English page leads to English pages (`/en/contact`, `/en/privacy`…), and the same for Spanish.
 - **"Page not found":** GitHub Pages shows `/404.html` (Spanish) for every unknown address. A small script there sends English visitors to `/en/not-found`: anyone whose address starts with `/en/`, or who chose English with the switch (remembered in the browser under `pca-lang`, see the privacy policy, section 10).
-- **The Giza form** exists in both languages (`/giza`, `/en/giza`) and saves exactly the same fields in both; only the `page` value shows which one was used. Its texts: `src/i18n/pages/giza.ts` (page) and `src/i18n/forms.ts` (form card).
+- **Irene's form** exists in both languages (`/planificacion-financiera`, `/en/financial-planning`) and saves exactly the same fields in both; only the `page` value shows which one was used. Its texts: `src/i18n/pages/planning.ts` (page) and `src/i18n/forms.ts` (form card).
 - **The privacy policy** exists in both languages (`/privacidad`, `/en/privacy`); the English one says the Spanish version prevails. Bilingual details (dates, providers, retention) are in `src/data/legal.ts`.
 - **Spanish only, on purpose:** the Business Office forms and the quick form (reached through QR codes and outside links, for a Spanish audience).
 
@@ -136,14 +150,21 @@ src/
 - Less motion: `@include reduced-motion { … }`. All animations already switch off for visitors who ask their system for less motion.
 - Scroll reveal: add `class="reveal"` (and optionally `data-delay="1"`…`"5"`) to fade an element up as it scrolls into view.
 
-## Lead forms
+## Forms
 
-| Form | Address | How people reach it | Steps |
+| Form | Address | How people reach it | What it asks |
 | --- | --- | --- | --- |
-| 1 · Giza (Irene) | `/giza`, `/en/giza` | every "Get in touch" / "Solicitar reunión" button, QR codes | contact → optional booking |
-| 2 · Business Office | `/asesoramiento` → `/asesoramiento/<area>` | **QR codes only** | one page of contact details, then optional booking |
-| 3 · Quick | `/contacto-rapido` | **outside links only** | contact only (template — fields may change) |
+| 1 · Giza (Irene) | `/planificacion-financiera`, `/en/financial-planning` | GIZA campaign links and QR codes | contact details → optional booking |
+| 2 · Business Office | `/asesoramiento` → `/asesoramiento/<area>` | QR codes, and "Solicitar asesoramiento" on the site | contact details → optional booking |
+| 3 · Quick | `/contacto-rapido` | **outside links only** | contact details |
+| 4 · Contact | `/contacto`, `/en/contact` | the menu, "Contactar" | name, company, email, phone, reason, message |
+| 5 · Meeting | `/solicitar-reunion`, `/en/request-meeting` | every "Solicitar reunión" button | the same; the message is optional |
 
+- **Contact and meeting need the backend:** they are sent as `form: "contact"` and `"meeting"`, with `company` and `topic`, and `phone` / `last_name` can be empty.
+  The `website-intake` function, the database and the CRM (other repo) must accept that first. Until then the server refuses them and the visitor sees the error message.
+- **Old GIZA links keep working:** campaign links and QR codes open `/giza/?c=<code>`. The new GIZA page sends anyone with a code straight to Irene's form, and the visit is counted once.
+- **A reason chosen in advance:** `/solicitar-reunion?motivo=home_office` (codes in `inquiryTopics`, `src/data/forms.ts`).
+- **Campaign banners:** `/contacto-rapido/?c=salud` and `?c=autonomos` (and codes that start like them, e.g. `salud-enero`) show PCA's banner instead of the dark panel (`quickBanners` in `src/data/forms.ts`).
 - The QR-only pages use `FunnelLayout`: no site menu, a short footer, and `noindex` so search engines leave them out.
   Anyone with the address can still open them — hidden is not the same as private.
 - **QR / link tracking:** give every QR code or link its own code, e.g. `/asesoramiento?c=renta92-portal-14`.
@@ -202,6 +223,10 @@ so the site works both at `ghotics.github.io/Peydro-Capital-Alliance` and on a c
 | Backend address | `PUBLIC_INTAKE_URL` (build variable, optional) | the PCA Supabase project |
 
 ## Before launch
+
+- [ ] Backend ready for the contact and meeting forms (see [Forms](#forms)), then a real test of both.
+- [ ] Official vector logo in `Brand.astro` and `favicon.svg`.
+- [ ] PCA approves the photos and the use of Sanitas' name and logo (Business Office and quick form banners).
 
 - [x] Move to the real domain (see "Moving to the real domain" above).
 - [x] Legal pages: Aviso legal (`/aviso-legal`), Términos de uso (`/terminos`), Información regulatoria (`/informacion-regulatoria`) and Privacidad, in Spanish and English. No separate cookie policy is needed while the site uses no analytics or advertising cookies (explained in Privacidad, section 10).

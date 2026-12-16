@@ -1,0 +1,85 @@
+@use '../abstracts' as *;
+
+/* Contacto and Solicitar reunión: explanation on the left, form card on the right
+   (src/components/pages/ContactPage.astro and MeetingPage.astro). The card: styles/components/_lead-form.scss */
+
+.inquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+
+  .lf-title:first-child {
+    margin-top: 0;
+    margin-bottom: 1.4rem;
+  }
+
+  @include down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inquiry-intro {
+  > p {
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .form-badge {
+    margin: 1.6rem 0 1.2rem;
+  }
+
+  .textlink {
+    display: flex;
+  }
+
+  /* stays in view next to the long form */
+  @media (min-width: 981px) {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+/* "¿Para qué es esta reunión?" */
+.purpose {
+  margin: 1.4rem 0 1.6rem;
+
+  li {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line-2);
+    color: var(--muted);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: .15rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+}
+
+/* button + what happens next */
+.lf-send {
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+
+  .btn[disabled] {
+    opacity: .7;
+    cursor: progress;
+    transform: none;
+  }
+
+  p {
+    margin-top: .9rem;
+    font-size: .82rem;
+    color: var(--muted);
+  }
+
+  @include down($bp-sm) {
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

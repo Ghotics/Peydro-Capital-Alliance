@@ -1,0 +1,56 @@
+---
+/* Solicitar reunión / Request a meeting page layout, shared by both languages. Texts: src/i18n/pages/meeting.ts
+   The form: components/forms/InquiryForm.astro (kind="meeting"). It asks for a meeting; it books nothing.
+   Routes: src/pages/solicitar-reunion.astro (es) and src/pages/en/request-meeting.astro (en) */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import VisualPanel from '../VisualPanel.astro';
+import InquiryForm from '../forms/InquiryForm.astro';
+import type { Lang } from '../../i18n/config';
+import { advicePath } from '../../i18n/routes';
+import { meeting } from '../../i18n/pages/meeting';
+import { ui } from '../../i18n/ui';
+import { url } from '../../utils/url';
+import '../../styles/pages/contacto.scss';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = meeting[lang];
+---
+<BaseLayout lang={lang} page="meeting" title={t.title} description={t.description}>
+  <PageHero eyebrow={t.hero.eyebrow} lead={t.hero.lead} hint={ui[lang].keepScrolling}>
+    <Fragment set:html={t.hero.title} />
+    <VisualPanel slot="visual" lines={t.hero.visual} motif="table" />
+  </PageHero>
+
+  <section class="sec" id="formulario">
+    <div class="wrap inquiry">
+      <div class="inquiry-intro">
+        <h2 class="title" set:html={t.purpose.title} />
+        <ul class="purpose">
+          {t.purpose.items.map((item) => <li><strong>{item.title}</strong>{item.text}</li>)}
+        </ul>
+        <p>{t.purpose.note}</p>
+      </div>
+      <div class="form-card"><InquiryForm kind="meeting" lang={lang} /></div>
+    </div>
+  </section>
+
+  <section class="sec alt-bg">
+    <div class="wrap two-col reveal">
+      <div>
+        <span class="eyebrow">{t.service.eyebrow}</span>
+        <h2 class="title" set:html={t.service.title} />
+      </div>
+      <div class="body">
+        <p class="first">{t.service.text}</p>
+        <a class="textlink" href={url(advicePath)} hreflang="es">{t.service.advice} <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <script>import '../../scripts/forms/lead-form';</script>
+</BaseLayout>

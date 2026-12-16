@@ -37,6 +37,7 @@ export function readAttribution(): Attribution {
 /** Adds the visitor's code and utm tags to every link to another page of this site,
     so the next page still knows where the visitor came from. Same-page links (#…) are left alone. */
 export function carryAttribution(): void {
+  if (isOldGizaLink(new URL(window.location.href))) return; // already on its way to the form, which counts the visit
   const { campaign, utm } = readAttribution();
   if (campaign && cameFromOutside()) recordArrival(campaign);
   const extra = new URLSearchParams();
@@ -55,11 +56,18 @@ export function carryAttribution(): void {
   });
 }
 
+/** GIZA campaign links made before December 2026 open /giza/?c=<code>; that page sends them to Irene's form
+    (components/pages/GizaPage.astro). */
+function isOldGizaLink(address: URL): boolean {
+  return /\/giza\/?$/.test(address.pathname) && address.searchParams.has('c');
+}
+
 /** True when the visitor didn't come from another page of this site (QR scans have no referrer at all). */
 function cameFromOutside(): boolean {
   if (!document.referrer) return true;
   try {
-    return new URL(document.referrer).origin !== window.location.origin;
+    const from = new URL(document.referrer);
+    return from.origin !== window.location.origin || isOldGizaLink(from);
   } catch {
     return true;
   }

@@ -16,6 +16,7 @@
   --muted-2: #9a8d77;
   --gold: #9a7636;
   --gold-2: #c2a05c;
+  --gold-ink: #80602a;                    /* small gold text (labels, links): dark enough to read, 5:1 */
   --cool: #b08a4e;
   --red: #e0605f;
   --wa-green: #1a7f4b;                    /* "Escribir por WhatsApp" button (same in both palettes) */
@@ -24,6 +25,9 @@
   --gold-ring: rgba(154, 118, 54, .22);   /* halo around the palette dot */
   --art-1: #f1ebdf;                       /* decorative panels: charts, article thumbnails */
   --art-2: #e6dcc9;
+  --art-sheen: linear-gradient(135deg, #e0d3bb 0%, #f8f2e6 44%, #cfb587 100%); /* gold panels: heroes and card headers */
+  --art-line: rgba(122, 90, 36, .38);     /* line drawings on them */
+  --art-text: #57411f;                    /* words on them */
   --header-bg: rgba(246, 242, 234, .84);  /* top bar once you scroll */
   --noise-opacity: .02;                   /* film-grain overlay */
 
@@ -56,11 +60,15 @@
   --muted-2: #6b7280;
   --gold: #c9a24b;
   --gold-2: #e6cd8c;
+  --gold-ink: #d3b063;
   --cool: #5f7cff;
   --on-gold: #1a1507;
   --gold-ring: rgba(201, 162, 75, .2);
   --art-1: #161a28;
   --art-2: #0b0e16;
+  --art-sheen: linear-gradient(135deg, #1b1a1c 0%, #2a251c 46%, #4a3a1c 100%);
+  --art-line: rgba(230, 205, 140, .34);
+  --art-text: #f0dfb2;
   --header-bg: rgba(7, 8, 13, .72);
   --noise-opacity: .035;
 }

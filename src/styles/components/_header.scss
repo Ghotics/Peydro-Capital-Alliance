@@ -51,50 +51,44 @@ header.nav {
   }
 }
 
-/* logo + name */
+/* logo: PCA | Peydró Capital Alliance (typed until the official vector logo arrives, see Brand.astro) */
 .brand {
   display: flex;
   align-items: center;
-  gap: .6em;
+  gap: .8rem;
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: .02em;
   white-space: nowrap;
 
-  .brand-sub {
-    color: var(--muted);
+  .mark {
+    font-size: 2.1rem;
     font-weight: 500;
-    white-space: nowrap;
+    line-height: 1;
+    letter-spacing: .01em;
+    color: var(--gold);
   }
 
-  .mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    flex: none;
-    background: conic-gradient(from 210deg, var(--gold), var(--gold-2), var(--gold));
-    display: grid;
-    place-items: center;
-    color: var(--on-gold);
-    font-size: .9rem;
-    font-weight: 800;
-    font-family: var(--font-ui);
+  .brand-sub {
+    padding-left: .8rem;
+    border-left: 1px solid var(--gold);
+    font-size: .68rem;
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--text);
   }
 
   @include down($bp-sm) {
-    font-size: 1.12rem;
-    gap: .5em;
+    gap: .65rem;
 
     .mark {
-      width: 28px;
-      height: 28px;
-      font-size: .85rem;
+      font-size: 1.85rem;
     }
-  }
 
-  @include down($bp-xs) {
-    font-size: 1rem;
+    .brand-sub {
+      padding-left: .65rem;
+      font-size: .6rem;
+    }
   }
 }
 

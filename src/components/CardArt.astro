@@ -1,0 +1,11 @@
+---
+/* The small gold header of the cards: one or two words over an arc. Decorative: the card's own title says the same.
+     <CardArt lines={['Business', 'Office']} />   Styles: src/styles/components/_visual.scss */
+
+interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+---
+<div class="card-art" aria-hidden="true"><span>{lines.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}</span></div>

@@ -1,0 +1,45 @@
+---
+/* Form 1 · Giza — Irene's financial planning form, in both languages: contact details (one step) → optional booking.
+   Reached through the GIZA campaign links and QR codes (/giza/?c=<code>, which GizaPage.astro sends here).
+   Not linked from the menu and kept out of search engines since the site was reorganised in December 2026.
+   Texts: src/i18n/pages/planning.ts (page) and src/i18n/forms.ts (form card)
+   Booking settings: src/data/forms.ts (giza) · Behaviour: src/scripts/forms/lead-form.ts
+   Routes: src/pages/planificacion-financiera.astro (es) and src/pages/en/financial-planning.astro (en). Styles: src/styles/components/_lead-form.scss
+   Whatever the language, the form saves exactly the same fields. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormAside from '../forms/FormAside.astro';
+import LeadForm from '../forms/LeadForm.astro';
+import { giza } from '../../data/forms';
+import type { Lang } from '../../i18n/config';
+import { planningPage } from '../../i18n/pages/planning';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = planningPage[lang];
+---
+<BaseLayout lang={lang} page="planning" title={t.title} description={t.description} noindex>
+  <section class="form-page">
+    <div class="ph-bg" aria-hidden="true"><div class="ph-orb one"></div><div class="ph-orb two"></div></div>
+    <div class="wrap">
+      <span class="form-badge">{t.badge}</span>
+      <div class="form-shell">
+        <FormAside eyebrow={t.eyebrow} title={t.heading} text={t.description} perks={t.perks} />
+        <div class="form-card">
+          <LeadForm
+            kind="giza"
+            lang={lang}
+            intro={t.intro}
+            booking
+            calLink={giza.calLink}
+            bookingWith={giza.specialist}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>import '../../scripts/forms/lead-form';</script>
+</BaseLayout>

@@ -35,10 +35,10 @@ export const regulatory: Record<'insurance' | 'investment', Bilingual> = {
 };
 
 /** Last time the legal notice, terms or disclosures changed. Update both languages when they do. */
-export const legalUpdated: Bilingual = { es: '17 de noviembre de 2026', en: '17 November 2026' };
+export const legalUpdated: Bilingual = { es: '16 de diciembre de 2026', en: '16 December 2026' };
 
 /** Last time the privacy text changed. Update it (both languages) whenever the policy changes. */
-export const privacyUpdated: Bilingual = { es: '11 de diciembre de 2026', en: '11 December 2026' };
+export const privacyUpdated: Bilingual = { es: '16 de diciembre de 2026', en: '16 December 2026' };
 
 /** How long leads that never become clients are kept after the last contact. */
 export const leadRetention: Bilingual = { es: '12 meses', en: '12 months' };

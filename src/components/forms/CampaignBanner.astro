@@ -1,0 +1,29 @@
+---
+/* Campaign banner of the quick form (src/pages/contacto-rapido.astro): the picture PCA uses in that campaign, plus the
+   list and small print of the ad. Hidden until the page finds the campaign's code in the address.
+   Content: quickBanners in src/data/forms.ts · Pictures: src/assets/banners/ · Styles: src/styles/pages/contacto-rapido.scss */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { QuickBanner } from '../../data/forms';
+import FormIcon from './FormIcon.astro';
+
+interface Props {
+  banner: QuickBanner;
+}
+
+const { banner } = Astro.props;
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../../assets/banners/*.jpg', { eager: true });
+const picture = pictures[`../../assets/banners/${banner.code}.jpg`]?.default;
+if (!picture) throw new Error(`Missing picture: src/assets/banners/${banner.code}.jpg`);
+---
+<div class="campaign" data-campaign={banner.code} hidden>
+  <h1 class="sr-only">{banner.heading}</h1>
+  <p class="sr-only">{banner.text}</p>
+  <Image class="campaign-picture" src={picture} alt="" widths={[480, 720, picture.width]} sizes="(max-width: 980px) 92vw, 540px" loading="lazy" />
+  {banner.features && (
+    <ul class="campaign-features">
+      {banner.features.map((feature) => <li><FormIcon name={feature.icon} class="campaign-icon" />{feature.label}</li>)}
+    </ul>
+  )}
+  {banner.note && <p class="campaign-note">{banner.note}</p>}
+</div>

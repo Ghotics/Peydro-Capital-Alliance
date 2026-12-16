@@ -1,0 +1,108 @@
+---
+/* The two institutional forms of the website: contact (/contacto) and meeting request (/solicitar-reunion).
+   Same look and behaviour as LeadForm.astro (src/scripts/forms/lead-form.ts, styles in _lead-form.scss and
+   _form-fields.scss), with other fields: full name in one box, company, reason, and an optional phone.
+     <InquiryForm kind="contact" lang={lang} labelledby="id-of-the-heading" />
+   Texts: src/i18n/forms.ts → inquiry · Reasons: inquiryTopics in src/data/forms.ts */
+import { confirmationEmails, inquiryTopics, turnstileSiteKey } from '../../data/forms';
+import type { Lang } from '../../i18n/config';
+import { formTexts } from '../../i18n/forms';
+import { pathFor } from '../../i18n/routes';
+import { url } from '../../utils/url';
+import PrivacyNotice from './PrivacyNotice.astro';
+
+interface Props {
+  kind: 'contact' | 'meeting';
+  lang: Lang;
+  /** id of the heading that names the form, when that heading is outside the card. */
+  labelledby?: string;
+}
+
+const { kind, lang, labelledby } = Astro.props;
+const t = formTexts[lang];
+const i = t.inquiry;
+const k = i[kind];
+const topics = inquiryTopics[kind].map((code) => ({ code, label: (k.topics as Record<string, string>)[code] }));
+const messageRequired = kind === 'contact';
+const id = `lf-${kind}`;
+---
+<div class="lead-form" data-lead-form data-kind={kind} data-turnstile={turnstileSiteKey || undefined} data-lang={lang}>
+  <form class="lf-form" novalidate aria-labelledby={labelledby ?? `${id}-title`}>
+    <section class="lf-step on" data-step="contact">
+      {k.heading && <h2 class="lf-title" id={`${id}-title`} tabindex="-1">{k.heading}</h2>}
+
+      <div class="two">
+        <div class="field" data-field="full_name">
+          <label for={`${id}-full_name`}>{i.fullName} <span class="req" aria-hidden="true">*</span></label>
+          <input id={`${id}-full_name`} name="full_name" type="text" autocomplete="name" placeholder={i.fullNamePlaceholder} maxlength="160" required aria-describedby={`${id}-full_name-e`} />
+          <div class="msg" id={`${id}-full_name-e`}>{i.fullNameError}</div>
+        </div>
+        <div class="field">
+          <label for={`${id}-company`}>{i.company}</label>
+          <input id={`${id}-company`} name="company" type="text" autocomplete="organization" placeholder={i.optional} maxlength="160" />
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field" data-field="email">
+          <label for={`${id}-email`}>{t.email} <span class="req" aria-hidden="true">*</span></label>
+          <input id={`${id}-email`} name="email" type="email" inputmode="email" autocomplete="email" placeholder={i.emailPlaceholder} maxlength="160" required aria-describedby={`${id}-email-e`} />
+          <div class="msg" id={`${id}-email-e`}>{t.emailError}</div>
+        </div>
+        <div class="field" data-field="phone">
+          <label for={`${id}-phone`}>{i.phone}</label>
+          <input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder={i.optional} maxlength="25" aria-describedby={`${id}-phone-e`} />
+          <div class="msg" id={`${id}-phone-e`}>{t.phoneError}</div>
+        </div>
+      </div>
+
+      <div class="field" data-field="topic">
+        <label for={`${id}-topic`}>{k.topic} <span class="req" aria-hidden="true">*</span></label>
+        <select id={`${id}-topic`} name="topic" required aria-describedby={`${id}-topic-e`}>
+          <option value="">{k.topicSelect}</option>
+          {topics.map((topic) => <option value={topic.code}>{topic.label}</option>)}
+        </select>
+        <div class="msg" id={`${id}-topic-e`}>{k.topicError}</div>
+      </div>
+
+      <div class="field" data-field="message">
+        <label for={`${id}-message`}>{k.message} {messageRequired && <span class="req" aria-hidden="true">*</span>}</label>
+        <textarea id={`${id}-message`} name="message" rows="4" maxlength="2000" placeholder={k.messagePlaceholder} required={messageRequired} aria-describedby={messageRequired ? `${id}-message-e` : undefined}></textarea>
+        {messageRequired && <div class="msg" id={`${id}-message-e`}>{k.messageError}</div>}
+      </div>
+
+      {/* Hidden trap for spam bots: people never see or fill it, bots usually do. */}
+      <div class="lf-hp" aria-hidden="true">
+        <label>{t.honeypot} <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="lf-check" data-field="privacy">
+        <label class="lf-consent">
+          <input type="checkbox" name="privacy" required aria-describedby={`${id}-privacy-e`} />
+          <span>{i.consent} <a href={url(pathFor('privacy', lang))} target="_blank" rel="noopener">{i.consentLink}</a>. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        <div class="msg" id={`${id}-privacy-e`}>{i.consentError}</div>
+      </div>
+
+      <PrivacyNotice lang={lang} />
+
+      {/* "Are you human?" check (Cloudflare Turnstile): usually invisible, only when turnstileSiteKey is set. */}
+      {turnstileSiteKey && <div class="lf-human" data-turnstile-box></div>}
+
+      <div class="lf-alert" role="alert" data-send-error hidden>{k.sendError}</div>
+
+      <div class="lf-send">
+        <button type="submit" class="btn btn-primary" data-submit data-sending-label={t.sending}><span data-label>{k.submit}</span> <span class="arrow">→</span></button>
+        <p>{k.note}</p>
+      </div>
+    </section>
+  </form>
+
+  <section class="lf-step lf-done" data-step="done" aria-labelledby={`${id}-done`} role="status">
+    <div class="lf-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" /></svg></div>
+    <h2 class="lf-title" id={`${id}-done`} tabindex="-1">{k.doneTitle}</h2>
+    <p class="lf-sub">{k.doneText}</p>
+    {k.receipt && confirmationEmails && <p class="lf-info">{k.receipt} <strong data-echo="email"></strong>.</p>}
+    <div class="lf-actions"><a class="btn btn-ghost" href={url(pathFor('home', lang))}>{t.homeLabel}</a></div>
+  </section>
+</div>

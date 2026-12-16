@@ -23,10 +23,15 @@ export interface LeadPayload {
       keeps the same shape; drop it together with the database column if it's no longer wanted. */
   interests: string[];
   first_name: string;
-  last_name: string;
+  /** Null only in the contact and meeting forms, when the visitor typed a single word as "Nombre y apellidos". */
+  last_name: string | null;
   email: string;
-  /** Digits only, with a leading + when given, e.g. "+34600000000". */
-  phone: string;
+  /** Digits only, with a leading + when given, e.g. "+34600000000". Optional in the contact and meeting forms. */
+  phone: string | null;
+  /** Contact and meeting forms only. */
+  company?: string | null;
+  /** Contact and meeting forms only: the reason chosen, a code from inquiryTopics (src/data/forms.ts). */
+  topic?: string;
   building: string | null;
   unit: string | null;
   message: string | null;

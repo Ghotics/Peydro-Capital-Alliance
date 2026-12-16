@@ -1,0 +1,39 @@
+---
+/* The gold panel on the right of each page's first view: a few words over a quiet line drawing.
+   Abstract on purpose: PCA's brief asks for no photos that could pass for real premises, partners or staff.
+     <VisualPanel slot="visual" lines={['GIZA', 'Alianzas']} motif="pair" />
+   The drawing fades out behind the words (mask in styles/components/_visual.scss), so no line crosses the text. */
+
+interface Props {
+  /** One word or short phrase per line; a "+" is drawn small and gold. */
+  lines: string[];
+  motif: Motif;
+}
+export type Motif = 'links' | 'network' | 'pair' | 'rings' | 'talk' | 'table';
+
+const { lines, motif } = Astro.props;
+
+/* 600 × 440 drawings */
+const drawings: Record<Motif, string> = {
+  /* three linked circles: people, capabilities, opportunities */
+  links: '<circle cx="120" cy="90" r="150"/><circle cx="480" cy="120" r="170"/><circle cx="300" cy="400" r="190"/><circle cx="120" cy="90" r="5" class="dot"/><circle cx="480" cy="120" r="5" class="dot"/><circle cx="300" cy="400" r="5" class="dot"/>',
+  /* a network of places already in contact */
+  network:
+    '<path d="M40 90L150 50L290 70L430 40L560 110M40 90L90 220L60 360L190 400L320 380L450 410L550 320L560 110M150 50L90 220M430 40L510 210L550 320M190 400L90 220M450 410L510 210M290 70L190 400M290 70L450 410"/>' +
+    [[40, 90], [150, 50], [290, 70], [430, 40], [560, 110], [90, 220], [60, 360], [190, 400], [320, 380], [450, 410], [550, 320], [510, 210]]
+      .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" class="dot"/>`)
+      .join(''),
+  /* two circles that overlap: one agreement between two parties */
+  pair: '<circle cx="190" cy="220" r="185"/><circle cx="410" cy="220" r="185"/><circle cx="190" cy="220" r="160"/><circle cx="410" cy="220" r="160"/>',
+  /* rings around one centre */
+  rings: '<circle cx="300" cy="220" r="150"/><circle cx="300" cy="220" r="200"/><circle cx="300" cy="220" r="250"/><circle cx="300" cy="220" r="300"/><circle cx="300" cy="20" r="6" class="dot"/><circle cx="473" cy="320" r="6" class="dot"/><circle cx="83" cy="345" r="6" class="dot"/>',
+  /* two sets of waves that meet */
+  talk: '<circle cx="0" cy="440" r="120"/><circle cx="0" cy="440" r="190"/><circle cx="0" cy="440" r="260"/><circle cx="0" cy="440" r="330"/><circle cx="600" cy="0" r="120"/><circle cx="600" cy="0" r="190"/><circle cx="600" cy="0" r="260"/><circle cx="600" cy="0" r="330"/>',
+  /* a table seen from above, with its seats */
+  table: '<rect x="110" y="90" width="380" height="260" rx="130"/><rect x="80" y="60" width="440" height="320" rx="160"/><circle cx="210" cy="30" r="17"/><circle cx="300" cy="30" r="17"/><circle cx="390" cy="30" r="17"/><circle cx="210" cy="410" r="17"/><circle cx="300" cy="410" r="17"/><circle cx="390" cy="410" r="17"/><circle cx="48" cy="220" r="17"/><circle cx="552" cy="220" r="17"/>',
+};
+---
+<div class:list={['visual', { long: lines.length > 3 }]} aria-hidden="true">
+  <svg class="visual-art" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" set:html={drawings[motif]} />
+  <p class="visual-words">{lines.map((line) => <span class:list={[{ plus: line === '+' }]}>{line}</span>)}</p>
+</div>

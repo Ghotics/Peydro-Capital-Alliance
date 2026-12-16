@@ -1,4 +1,4 @@
-/* Behaviour of every lead form (components/forms/LeadForm.astro):
+/* Behaviour of every form (components/forms/LeadForm.astro and InquiryForm.astro):
    checking the fields, sending, and the screens after sending.
    Loaded by each page that shows a form:  <script>import '../scripts/forms/lead-form';</script> */
 import type { FormKind } from '../../data/forms';
@@ -10,8 +10,9 @@ import { whatsappLink } from './whatsapp';
 
 type StepName = 'contact' | 'done' | 'finished';
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-/** Matches the data-field="…" boxes in LeadForm.astro */
-type FieldName = 'first_name' | 'last_name' | 'email' | 'phone' | 'building' | 'unit' | 'privacy';
+/** Matches the data-field="…" boxes in LeadForm.astro and InquiryForm.astro, in the order they are checked */
+const FIELDS = ['full_name', 'first_name', 'last_name', 'email', 'phone', 'building', 'unit', 'topic', 'message', 'privacy'] as const;
+type FieldName = (typeof FIELDS)[number];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^\+?\d{9,15}$/;
@@ -29,7 +30,7 @@ function normalisePhone(raw: string): string {
 function bookingUrl(calLink: string, lead: LeadPayload, leadId: string): string {
   const base = /^https?:\/\//.test(calLink) ? calLink : `https://cal.com/${calLink.replace(/^\/+/, '')}`;
   const url = new URL(base);
-  url.searchParams.set('name', `${lead.first_name} ${lead.last_name}`);
+  url.searchParams.set('name', [lead.first_name, lead.last_name].filter(Boolean).join(' '));
   url.searchParams.set('email', lead.email);
   if (lead.message) url.searchParams.set('notes', lead.message);
   url.searchParams.set('metadata[leadId]', leadId);
@@ -58,24 +59,32 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
   const control = (name: string) => form.querySelector<Control>(`[name="${name}"]`);
   const value = (name: string) => (control(name)?.value ?? '').trim();
 
+  /** An optional field left empty is always right. */
+  const emptyAndOptional = (name: string) => value(name) === '' && control(name)?.required === false;
+
   /* one rule per field; a field shows its red message while its rule fails */
   const rules: Record<FieldName, () => boolean> = {
+    full_name: () => value('full_name').length > 0,
     first_name: () => value('first_name').length > 0,
     last_name: () => value('last_name').length > 0,
     email: () => EMAIL_PATTERN.test(value('email')),
-    phone: () => PHONE_PATTERN.test(normalisePhone(value('phone'))),
+    phone: () => emptyAndOptional('phone') || PHONE_PATTERN.test(normalisePhone(value('phone'))),
     building: () => value('building') !== '',
     unit: () => value('unit') !== '',
+    topic: () => value('topic') !== '',
+    message: () => emptyAndOptional('message') || value('message') !== '',
     privacy: () => (control('privacy') as HTMLInputElement | null)?.checked === true,
   };
 
   const isFieldName = (name: string | undefined): name is FieldName => name !== undefined && name in rules;
-  const setError = (name: FieldName, hasError: boolean) =>
+  const setError = (name: FieldName, hasError: boolean) => {
     root.querySelector(`[data-field="${name}"]`)?.classList.toggle('err', hasError);
+    control(name)?.setAttribute('aria-invalid', String(hasError));
+  };
 
-  /** Checks the given fields (only those on the page), marks the wrong ones and focuses the first. */
-  function validate(names: FieldName[]): boolean {
-    const present = names.filter((name) => root.querySelector(`[data-field="${name}"]`));
+  /** Checks every field on the page, marks the wrong ones and focuses the first. */
+  function validate(): boolean {
+    const present = FIELDS.filter((name) => root.querySelector(`[data-field="${name}"]`));
     const failed = present.filter((name) => !rules[name]());
     present.forEach((name) => setError(name, failed.includes(name)));
     const [firstWrong] = failed;
@@ -88,20 +97,24 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
     root.querySelector<HTMLElement>(`[data-step="${name}"] .lf-title`)?.focus({ preventScroll: true });
     /* on phones the card can be taller than the screen: bring its top back into view */
     const top = root.getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight * 0.6) {
+    if (top < 96 || top > window.innerHeight * 0.6) { // 96 = under the fixed top bar
       root.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
   function buildLead(): LeadPayload {
+    /* contact and meeting ask for "Nombre y apellidos" in one box: the first word is the name, the rest the surnames */
+    const [firstWord = '', ...otherWords] = value('full_name').split(/\s+/);
+    const inquiry = kind === 'contact' || kind === 'meeting';
     return {
       form: kind,
       area,
       interests: [], // the interests step was removed: always empty, kept so the saved data keeps its shape
-      first_name: value('first_name'),
-      last_name: value('last_name'),
+      first_name: inquiry ? firstWord : value('first_name'),
+      last_name: inquiry ? otherWords.join(' ') || null : value('last_name'),
       email: value('email').toLowerCase(),
-      phone: normalisePhone(value('phone')),
+      phone: normalisePhone(value('phone')) || null,
+      ...(inquiry ? { company: value('company') || null, topic: value('topic') } : {}),
       building: value('building') || null,
       unit: value('unit') || null,
       message: value('message') || null,
@@ -134,11 +147,23 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
   form.addEventListener('input', recheck);
   form.addEventListener('change', recheck);
 
+  /* ---------- reason chosen in advance: ?motivo=giza in the address, or a card with data-topic="giza" ---------- */
+  const chooseTopic = (topic: string) => {
+    const select = control('topic');
+    if (!(select instanceof HTMLSelectElement) || !Array.from(select.options).some((o) => o.value === topic)) return;
+    select.value = topic;
+    if (topic) setError('topic', false);
+  };
+  chooseTopic(new URLSearchParams(window.location.search).get('motivo') ?? '');
+  document.querySelectorAll<HTMLAnchorElement>('a[data-topic]').forEach((link) =>
+    link.addEventListener('click', () => chooseTopic(link.dataset.topic ?? '')),
+  );
+
   /* ---------- sending ---------- */
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy) return;
-    if (!validate(['first_name', 'last_name', 'email', 'phone', 'building', 'unit', 'privacy'])) return;
+    if (!validate()) return;
 
     const lead = buildLead();
 

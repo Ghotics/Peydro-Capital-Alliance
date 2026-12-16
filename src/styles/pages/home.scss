@@ -1,23 +1,18 @@
 @use '../abstracts' as *;
 
-/* Home page (src/components/pages/HomePage.astro).
-   Shared blocks: styles/components/_content-blocks.scss and _areas.scss */
+/* Home page (src/components/pages/HomePage.astro): only its first view.
+   Cards, steps and the gold panel are shared: styles/components/ */
 
 /* ---------- hero ---------- */
 .hero {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 80px;
+  padding: 110px 0 3rem;
   overflow: hidden;
 
-  /* phones: the text is taller than the screen, so leave room under the buttons */
-  @include down($bp-sm) {
-    padding-bottom: 3rem;
-  }
-
   h1 {
-    font-size: clamp(1.95rem, 7vw, 5rem);
+    font-size: clamp(2.5rem, 5.6vw, 4.5rem);
     margin: 1.2rem 0;
 
     /* each line slides up into view (scripts/pages/home.ts) */
@@ -25,9 +20,13 @@
       display: block;
       overflow: hidden;
 
+      /* room for the tails of g, p and q, which the clipping would cut off */
+      padding-bottom: .12em;
+      margin-bottom: -.12em;
+
       > span {
         display: block;
-        transform: translateY(100%);
+        transform: translateY(115%);
 
         @include reduced-motion {
           transform: none;
@@ -37,9 +36,14 @@
   }
 
   p.intro {
+    font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+    max-width: 58ch;
+    margin-bottom: .9rem;
+  }
+
+  p.intro-note {
     color: var(--muted);
-    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-    max-width: 60ch;
+    max-width: 58ch;
     margin-bottom: 2rem;
   }
 }
@@ -108,68 +112,18 @@
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 860px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+
+  @include down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-}
-
-.scroll-cue {
-  position: absolute;
-  bottom: 2.2rem;
-  left: var(--pad);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: .7em;
-  color: var(--muted-2);
-  font-size: .78rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  background: none;
-
-  /* no room for it under the buttons on phones */
-  @include down($bp-sm) {
-    display: none;
-  }
-
-  .dotline {
-    width: 1px;
-    height: 44px;
-    background: linear-gradient(var(--gold), transparent);
-    position: relative;
-    overflow: hidden;
-
-    &::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: 0;
-      width: 1px;
-      height: 50%;
-      background: var(--gold-2);
-      animation: cue 1.8s ease-in-out infinite;
-    }
-  }
-}
-
-/* ---------- "El capital no es solo dinero": the kinds of capital ---------- */
-.capitals {
-  margin-top: 3rem;
-}
-
-/* ---------- "Por qué PCA": the sentence that stands out ---------- */
-.two-col .body p.strong {
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.9vw, 1.35rem);
-  line-height: 1.45;
-}
-
-/* ---------- Arquitectura PCA: link under the areas ---------- */
-.arch-link {
-  margin-top: 2.6rem;
 }

@@ -1,6 +1,7 @@
 /* Texts inside the lead form card (components/forms/LeadForm.astro) and the short privacy notice
    (components/forms/PrivacyNotice.astro), in both languages.
-   The Business Office and quick forms use Spanish (the default); the Giza form follows the page language.
+   The Business Office and quick forms use Spanish (the default); the others follow the page language.
+   `inquiry` holds the contact and meeting forms (components/forms/InquiryForm.astro).
    What gets SAVED never depends on the language: field names and values are the same in both. */
 
 const es = {
@@ -64,7 +65,54 @@ const es = {
   waText: 'Escríbenos y seguimos la conversación por WhatsApp. El mensaje ya está escrito: solo tienes que enviarlo.',
   waButton: 'Escribir por WhatsApp',
   /** The message the visitor sends. {name} = their first name. */
-  waMessage: 'Hola, soy {name}. Acabo de enviar una solicitud en la web de Peydro Capital Alliance. ¿Podemos hablar por aquí?',
+  waMessage: 'Hola, soy {name}. Acabo de enviar una solicitud en la web de Peydró Capital Alliance. ¿Podemos hablar por aquí?',
+
+  /* contact (/contacto) and meeting (/solicitar-reunion) forms */
+  inquiry: {
+    fullName: 'Nombre y apellidos',
+    fullNamePlaceholder: 'Tu nombre',
+    fullNameError: 'Escribe tu nombre y apellidos.',
+    company: 'Empresa u organización',
+    /** Shown inside the empty company and phone boxes */
+    optional: 'Opcional',
+    emailPlaceholder: 'nombre@empresa.com',
+    phone: 'Teléfono',
+    consent: 'He leído la',
+    consentLink: 'Política de privacidad',
+    consentError: 'Para enviar el formulario tienes que confirmar que has leído la política de privacidad.',
+    contact: {
+      heading: '',
+      topic: 'Motivo de contacto',
+      topicSelect: 'Selecciona un motivo',
+      topicError: 'Selecciona un motivo de contacto.',
+      topics: { business_office: 'Implantar Business Office', home_office: 'Proponer Home Office', giza: 'Colaborar mediante GIZA', general: 'Consulta general' },
+      message: 'Mensaje',
+      messagePlaceholder: 'Cuéntanos brevemente tu propuesta o consulta',
+      messageError: 'Escribe tu mensaje.',
+      submit: 'Enviar consulta',
+      note: 'Te responderemos a través de los datos facilitados.',
+      sendError: 'No hemos podido enviar tu consulta. Comprueba tu conexión e inténtalo de nuevo.',
+      doneTitle: 'Hemos recibido tu consulta.',
+      doneText: 'Nos pondremos en contacto contigo a través de los datos facilitados.',
+      receipt: '',
+    },
+    meeting: {
+      heading: 'Solicita una reunión',
+      topic: '¿Qué te gustaría explorar?',
+      topicSelect: 'Selecciona una opción',
+      topicError: 'Selecciona qué te gustaría explorar.',
+      topics: { business_office: 'Business Office · Ecosistema empresarial', home_office: 'Home Office · Comunidad residencial', giza: 'GIZA · Colaboración individual', other: 'Otra propuesta' },
+      message: 'Cuéntanos brevemente tu propuesta',
+      messagePlaceholder: 'Contexto y objetivos (opcional)',
+      messageError: '',
+      submit: 'Enviar solicitud',
+      note: 'Recibirás un acuse de recepción. PCA se pondrá en contacto contigo para coordinar la reunión.',
+      sendError: 'No hemos podido enviar tu solicitud. Comprueba tu conexión e inténtalo de nuevo.',
+      doneTitle: 'Hemos recibido tu solicitud.',
+      doneText: 'PCA se pondrá en contacto contigo para coordinar la reunión.',
+      receipt: 'Recibirás un acuse de recepción en',
+    },
+  },
 
   /* short privacy notice inside the form */
   privacy: {
@@ -137,7 +185,52 @@ const en: typeof es = {
   waTitle: 'Would you rather talk on WhatsApp now?',
   waText: "Message us and we'll carry on the conversation on WhatsApp. The message is already written: you just need to send it.",
   waButton: 'Message us on WhatsApp',
-  waMessage: "Hi, I'm {name}. I've just sent a request on the Peydro Capital Alliance website. Can we talk here?",
+  waMessage: "Hi, I'm {name}. I've just sent a request on the Peydró Capital Alliance website. Can we talk here?",
+
+  inquiry: {
+    fullName: 'Full name',
+    fullNamePlaceholder: 'Your name',
+    fullNameError: 'Enter your full name.',
+    company: 'Company or organisation',
+    optional: 'Optional',
+    emailPlaceholder: 'name@company.com',
+    phone: 'Phone',
+    consent: 'I have read the',
+    consentLink: 'Privacy policy',
+    consentError: 'To send the form you need to confirm that you have read the privacy policy.',
+    contact: {
+      heading: '',
+      topic: 'Reason for contact',
+      topicSelect: 'Select a reason',
+      topicError: 'Select a reason for contact.',
+      topics: { business_office: 'Set up Business Office', home_office: 'Propose Home Office', giza: 'Collaborate through GIZA', general: 'General enquiry' },
+      message: 'Message',
+      messagePlaceholder: 'Tell us briefly about your proposal or enquiry',
+      messageError: 'Write your message.',
+      submit: 'Send enquiry',
+      note: 'We will reply using the details you provide.',
+      sendError: "We couldn't send your enquiry. Check your connection and try again.",
+      doneTitle: 'We have received your enquiry.',
+      doneText: 'We will contact you using the details you provided.',
+      receipt: '',
+    },
+    meeting: {
+      heading: 'Request a meeting',
+      topic: 'What would you like to explore?',
+      topicSelect: 'Select an option',
+      topicError: 'Select what you would like to explore.',
+      topics: { business_office: 'Business Office · Business ecosystem', home_office: 'Home Office · Residential community', giza: 'GIZA · Individual collaboration', other: 'Another proposal' },
+      message: 'Tell us briefly about your proposal',
+      messagePlaceholder: 'Context and goals (optional)',
+      messageError: '',
+      submit: 'Send request',
+      note: 'You will receive an acknowledgement. PCA will contact you to arrange the meeting.',
+      sendError: "We couldn't send your request. Check your connection and try again.",
+      doneTitle: 'We have received your request.',
+      doneText: 'PCA will contact you to arrange the meeting.',
+      receipt: 'You will receive an acknowledgement at',
+    },
+  },
 
   privacy: {
     title: 'Basic information on data protection',

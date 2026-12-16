@@ -1,0 +1,67 @@
+@use '../abstracts' as *;
+
+/* Numbered steps side by side, with thin lines between them (components/ProcessSteps.astro) */
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  li {
+    padding: .4rem 1.8rem;
+    border-left: 1px solid var(--line-2);
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  h3 {
+    font-size: 1.45rem;
+    margin: .5rem 0 .6rem;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  @include down($bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.4rem 0;
+
+    li:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  @include down($bp-sm) {
+    grid-template-columns: 1fr;
+    gap: 0;
+
+    li,
+    li:first-child {
+      display: grid;
+      grid-template-columns: 3.4rem 1fr;
+      padding: 1.3rem 0;
+      border-left: 0;
+      border-top: 1px solid var(--line-2);
+    }
+
+    h3 {
+      margin: .15rem 0 .35rem;
+    }
+
+    p {
+      grid-column: 2;
+    }
+  }
+}
+
+.process-n {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--gold);
+}
