@@ -52,7 +52,7 @@ const cards = [
       </div>
       <div class="cards">
         {cards.map((card, i) => (
-          <article class="card reveal" data-delay={i || undefined}>
+          <article class="card clickable reveal" data-delay={i || undefined}>
             <CardArt lines={[card.art]} />
             <div class="card-body">
               <span class="card-eyebrow">{card.eyebrow}</span>
