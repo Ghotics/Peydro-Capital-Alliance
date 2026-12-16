@@ -2,6 +2,7 @@
 
 /* Cards with a gold header (components/CardArt.astro):
      .cards > .card       three side by side (Inicio, Quiénes somos, Contacto)
+     .card.clickable      the whole card opens its link (Inicio only)
      .row-card            one per row, header on the left (Ecosistemas, GIZA) */
 
 .cards {
@@ -33,6 +34,34 @@
 .card {
   display: flex;
   flex-direction: column;
+}
+
+/* The card's own link is stretched over all of it, so there is still one link per card
+   (keyboard, screen readers and "open in a new tab" work as with any link). */
+.card.clickable {
+  position: relative;
+
+  .textlink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2; // above the words of the gold header
+    border-radius: calc(var(--radius) - 1px);
+  }
+
+  &:hover .textlink .arrow {
+    transform: translateX(4px);
+  }
+
+  /* with the keyboard, the frame goes around the card instead of around the small link */
+  .textlink:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 2px solid var(--gold);
+      outline-offset: -3px;
+    }
+  }
 }
 
 .card-body {
