@@ -14,6 +14,7 @@ import { formTexts } from '../../i18n/forms';
 import { pathFor } from '../../i18n/routes';
 import { url } from '../../utils/url';
 import EmailHint from './EmailHint.astro';
+import HumanCheck from './HumanCheck.astro';
 import PrivacyNotice from './PrivacyNotice.astro';
 import WhatsAppCta from './WhatsAppCta.astro';
 
@@ -145,8 +146,7 @@ const id = `lf-${kind}${area ? `-${area}` : ''}`;
 
       <PrivacyNotice lang={lang} />
 
-      {/* "Are you human?" check (Cloudflare Turnstile): usually invisible, only when turnstileSiteKey is set. */}
-      {turnstileSiteKey && <div class="lf-human" data-turnstile-box></div>}
+      <HumanCheck lang={lang} />
 
       <div class="lf-alert" role="alert" data-send-error hidden>{t.sendError}</div>
 

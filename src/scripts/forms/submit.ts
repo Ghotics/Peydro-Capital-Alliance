@@ -46,6 +46,9 @@ export interface SubmitResult {
   leadId: string;
 }
 
+/** The server didn't accept the "are you human?" token (expired, or used twice). Trying again gets a new one. */
+export class HumanCheckRefused extends Error {}
+
 /** Sends the lead (plus the "are you human?" token when that check is on).
     Throws when it couldn't be saved (the form then shows its error message). */
 export async function submitLead(payload: LeadPayload, humanToken?: string | null): Promise<SubmitResult> {
@@ -60,6 +63,7 @@ export async function submitLead(payload: LeadPayload, humanToken?: string | nul
     });
     if (!response.ok) {
       const detail = await response.text().catch(() => '');
+      if (response.status === 403 && detail.includes('human_check')) throw new HumanCheckRefused(detail);
       throw new Error(`Lead not saved (${response.status}) ${detail}`);
     }
     const data = (await response.json()) as Partial<SubmitResult>;

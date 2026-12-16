@@ -1,0 +1,20 @@
+---
+/* "Are you human?" check (Cloudflare Turnstile): usually invisible, only when turnstileSiteKey is set.
+   A few visitors get a box to tick. If they press the send button without ticking it, the first note points to it
+   and the form sends itself once it is ticked. The second note is for when the check can't be done.
+   Behaviour: src/scripts/forms/turnstile.ts and lead-form.ts  ·  Texts: src/i18n/forms.ts */
+import { turnstileSiteKey } from '../../data/forms';
+import type { Lang } from '../../i18n/config';
+import { formTexts } from '../../i18n/forms';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = formTexts[Astro.props.lang].humanCheck;
+---
+{turnstileSiteKey && (
+  <div class="lf-human-note" role="alert" tabindex="-1" data-human-note="tick" hidden>{t.tick}</div>
+  <div class="lf-alert" role="alert" tabindex="-1" data-human-note="failed" hidden>{t.failed}</div>
+  <div class="lf-human" data-turnstile-box></div>
+)}

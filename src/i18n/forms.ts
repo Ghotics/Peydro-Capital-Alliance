@@ -29,6 +29,11 @@ const es = {
   emailError: 'Escribe un correo válido, por ejemplo nombre@email.com.',
   /* when the address looks mistyped: "¿Querías decir ana@gmail.com?" */
   emailHint: { before: '¿Querías decir', fix: 'Sí, corregir', keep: 'No, está bien así' },
+  /* anti-spam check (Cloudflare): when it asks the visitor to tick a box, and when it can't be done */
+  humanCheck: {
+    tick: 'Falta un paso: marca la casilla de abajo para confirmar que eres una persona. Después, el formulario se enviará solo.',
+    failed: 'No hemos podido confirmar que eres una persona. Vuelve a pulsar el botón y, si sigue igual, recarga la página o prueba con otro navegador.',
+  },
   phone: 'Número de teléfono',
   phoneError: 'Escribe un teléfono válido, con al menos 9 cifras.',
   building: 'Edificio',
@@ -154,6 +159,10 @@ const en: typeof es = {
   emailPlaceholder: 'you@email.com',
   emailError: 'Enter a valid email, for example name@email.com.',
   emailHint: { before: 'Did you mean', fix: 'Yes, correct it', keep: 'No, it is right' },
+  humanCheck: {
+    tick: 'One more step: tick the box below to confirm you are a person. The form will then send itself.',
+    failed: "We couldn't confirm that you are a person. Press the button again and, if it still doesn't work, reload the page or try another browser.",
+  },
   phone: 'Phone number',
   phoneError: 'Enter a valid phone number, with at least 9 digits.',
   building: 'Building',

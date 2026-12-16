@@ -64,7 +64,7 @@ src/
 │  ├─ ThemeToggle.astro    Gold ⇄ Dark switch
 │  ├─ LangSwitch.astro     ES / EN switch
 │  ├─ pages/               the layout of each translated page (HomePage, EcosystemsPage, GizaPage…)
-│  ├─ forms/               LeadForm and InquiryForm (the form cards), FormAside (dark side panel), CampaignBanner, EmailHint ("¿Querías decir…?"), PrivacyNotice, FormIcon
+│  ├─ forms/               LeadForm and InquiryForm (the form cards), FormAside (dark side panel), CampaignBanner, EmailHint ("¿Querías decir…?"), HumanCheck (anti-spam box), PrivacyNotice, FormIcon
 │  └─ legal/               Fill (highlights details still to fill in)
 ├─ i18n/                  languages
 │  ├─ config.ts            the languages (Spanish is the main one)
@@ -250,6 +250,7 @@ so it works in any GitHub account and repository, with or without a domain of it
 ### Anti-spam check (Cloudflare Turnstile)
 
 Every form can ask Cloudflare "is this a person?" before sending. Most visitors see nothing; a suspicious one gets a small box to tick.
+If they press the send button without ticking it, the form says so and sends itself once it is ticked (`HumanCheck.astro`, `turnstile.ts`).
 
 1. Cloudflare → Turnstile → Add widget. Hostnames: `www.peydrocapitalalliance.com` and `peydrocapitalalliance.com`. Mode: Managed.
 2. Paste the **site key** (public) into `turnstileSiteKey` in `src/data/forms.ts` and deploy. Cloudflare is then also listed on the privacy page automatically.
