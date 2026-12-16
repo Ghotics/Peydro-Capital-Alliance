@@ -23,6 +23,7 @@ npm run build      # production build into dist/
 npm run preview    # serve the production build locally
 npm run check      # type-check .astro and .ts files
 npm run check:build  # after a build: links, forms and QR addresses
+npm test             # the rules that spot mistyped emails
 npm run check:flow   # the forms flow as it is online now (saves nothing)
 ```
 
@@ -63,7 +64,7 @@ src/
 │  ├─ ThemeToggle.astro    Gold ⇄ Dark switch
 │  ├─ LangSwitch.astro     ES / EN switch
 │  ├─ pages/               the layout of each translated page (HomePage, EcosystemsPage, GizaPage…)
-│  ├─ forms/               LeadForm and InquiryForm (the form cards), FormAside (dark side panel), CampaignBanner, PrivacyNotice, FormIcon
+│  ├─ forms/               LeadForm and InquiryForm (the form cards), FormAside (dark side panel), CampaignBanner, EmailHint ("¿Querías decir…?"), PrivacyNotice, FormIcon
 │  └─ legal/               Fill (highlights details still to fill in)
 ├─ i18n/                  languages
 │  ├─ config.ts            the languages (Spanish is the main one)
@@ -106,6 +107,7 @@ src/
 | Style something on one page only | `src/styles/pages/<page>.scss` |
 | Change a department name, building or booking link | `src/data/forms.ts` |
 | Change a text inside the form card (both languages) | `src/i18n/forms.ts` |
+| Change which mistyped emails get "¿Querías decir…?" | `src/scripts/forms/email-hint.ts`, then `npm test` |
 | Connect a specialist's calendar | `calLink` in `src/data/forms.ts` |
 | Company details or a new provider on the privacy page | `src/data/legal.ts` |
 
