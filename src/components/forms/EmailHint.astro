@@ -1,0 +1,20 @@
+---
+/* "¿Querías decir ana@gmail.com?", under the email box of every form. Hidden until the address looks mistyped.
+   Rules: src/scripts/forms/email-hint.ts  ·  Behaviour: src/scripts/forms/lead-form.ts
+   The outer box is always there so screen readers announce the question when it appears. */
+import type { Lang } from '../../i18n/config';
+import { formTexts } from '../../i18n/forms';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = formTexts[Astro.props.lang].emailHint;
+---
+<div data-email-hint aria-live="polite">
+  <div class="email-hint" data-hint-box hidden>
+    <p>{t.before} <strong data-hint-address></strong>?</p>
+    <button type="button" data-hint-fix>{t.fix}</button>
+    <button type="button" data-hint-keep>{t.keep}</button>
+  </div>
+</div>

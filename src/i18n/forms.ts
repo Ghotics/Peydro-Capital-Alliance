@@ -27,6 +27,8 @@ const es = {
   email: 'Correo electrónico',
   emailPlaceholder: 'tu@email.com',
   emailError: 'Escribe un correo válido, por ejemplo nombre@email.com.',
+  /* when the address looks mistyped: "¿Querías decir ana@gmail.com?" */
+  emailHint: { before: '¿Querías decir', fix: 'Sí, corregir', keep: 'No, está bien así' },
   phone: 'Número de teléfono',
   phoneError: 'Escribe un teléfono válido, con al menos 9 cifras.',
   building: 'Edificio',
@@ -151,6 +153,7 @@ const en: typeof es = {
   email: 'Email',
   emailPlaceholder: 'you@email.com',
   emailError: 'Enter a valid email, for example name@email.com.',
+  emailHint: { before: 'Did you mean', fix: 'Yes, correct it', keep: 'No, it is right' },
   phone: 'Phone number',
   phoneError: 'Enter a valid phone number, with at least 9 digits.',
   building: 'Building',

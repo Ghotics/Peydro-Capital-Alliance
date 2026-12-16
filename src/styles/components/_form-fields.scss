@@ -97,6 +97,50 @@
   }
 }
 
+/* "¿Querías decir ana@gmail.com?" (components/forms/EmailHint.astro) */
+.email-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+  margin-top: .5rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: .85rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p {
+    flex-basis: 100%;
+  }
+
+  strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  button {
+    padding: .25rem 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--gold-ink);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+  }
+
+  [data-hint-keep] {
+    font-weight: 500;
+    color: var(--muted);
+  }
+}
+
 /* two fields side by side (one under the other on phones) */
 .two {
   display: grid;

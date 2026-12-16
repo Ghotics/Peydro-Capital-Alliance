@@ -4,6 +4,7 @@
 import type { FormKind } from '../../data/forms';
 import { prefersReducedMotion } from '../utils/motion';
 import { carryAttribution, readAttribution } from './attribution';
+import { suggestEmail } from './email-hint';
 import { submitLead, type LeadPayload } from './submit';
 import { startHumanCheck } from './turnstile';
 import { whatsappLink } from './whatsapp';
@@ -147,6 +148,54 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
   form.addEventListener('input', recheck);
   form.addEventListener('change', recheck);
 
+  /* ---------- email typed wrong: "¿Querías decir ana@gmail.com?" (components/forms/EmailHint.astro) ----------
+     Asked when leaving the box and, if it wasn't answered, once more when sending. Only a question: "No, está bien así"
+     or pressing the send button again sends the address as it was typed. */
+  const email = control('email');
+  const hintBox = root.querySelector<HTMLElement>('[data-hint-box]');
+  let keptAddress = ''; // the visitor said this one is right
+  let sendAfterAnswer = false;
+  let pressingSend = false;
+
+  function showEmailHint(): boolean {
+    const suggestion = value('email') === keptAddress ? null : suggestEmail(value('email'));
+    const address = hintBox?.querySelector<HTMLElement>('[data-hint-address]');
+    if (!hintBox || !address) return false;
+    if (suggestion) address.textContent = suggestion;
+    hintBox.hidden = !suggestion;
+    return suggestion !== null;
+  }
+  /** True when the form has to wait for an answer. */
+  function askAboutEmail(): boolean {
+    if (!showEmailHint()) return false;
+    if (sendAfterAnswer) return false; // already asked, and the send button was pressed again
+    sendAfterAnswer = true;
+    hintBox?.querySelector<HTMLElement>('[data-hint-fix]')?.focus();
+    return true;
+  }
+  function answerEmailHint(address: string): void {
+    if (email) email.value = address;
+    keptAddress = address;
+    if (hintBox) hintBox.hidden = true;
+    if (sendAfterAnswer) submitButton?.click(); // they had already pressed the send button
+    else email?.focus();
+  }
+  /* Going straight from the box to the send button: the question would push the button away from under the finger
+     and the press would be lost, so it waits for the press and is asked when sending. */
+  submitButton?.addEventListener('pointerdown', () => {
+    pressingSend = true;
+  });
+  email?.addEventListener('change', () => {
+    if (!pressingSend) showEmailHint();
+  });
+  email?.addEventListener('input', () => {
+    sendAfterAnswer = false;
+    pressingSend = false;
+    if (hintBox) hintBox.hidden = true;
+  });
+  hintBox?.querySelector('[data-hint-fix]')?.addEventListener('click', () => answerEmailHint(suggestEmail(value('email')) ?? value('email')));
+  hintBox?.querySelector('[data-hint-keep]')?.addEventListener('click', () => answerEmailHint(value('email')));
+
   /* ---------- reason chosen in advance: ?motivo=giza in the address, or a card with data-topic="giza" ---------- */
   const chooseTopic = (topic: string) => {
     const select = control('topic');
@@ -164,6 +213,7 @@ function initLeadForm(root: HTMLElement, form: HTMLFormElement): void {
     event.preventDefault();
     if (busy) return;
     if (!validate()) return;
+    if (askAboutEmail()) return;
 
     const lead = buildLead();
 

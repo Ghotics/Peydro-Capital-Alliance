@@ -9,6 +9,7 @@ import type { Lang } from '../../i18n/config';
 import { formTexts } from '../../i18n/forms';
 import { pathFor } from '../../i18n/routes';
 import { url } from '../../utils/url';
+import EmailHint from './EmailHint.astro';
 import PrivacyNotice from './PrivacyNotice.astro';
 
 interface Props {
@@ -48,6 +49,7 @@ const id = `lf-${kind}`;
           <label for={`${id}-email`}>{t.email} <span class="req" aria-hidden="true">*</span></label>
           <input id={`${id}-email`} name="email" type="email" inputmode="email" autocomplete="email" placeholder={i.emailPlaceholder} maxlength="160" required aria-describedby={`${id}-email-e`} />
           <div class="msg" id={`${id}-email-e`}>{t.emailError}</div>
+          <EmailHint lang={lang} />
         </div>
         <div class="field" data-field="phone">
           <label for={`${id}-phone`}>{i.phone}</label>

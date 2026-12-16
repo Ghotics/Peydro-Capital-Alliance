@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - run: npm run check:build
       # The same site in a sub-folder, as GitHub Pages serves it without a domain of its own.
