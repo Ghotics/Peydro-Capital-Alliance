@@ -15,7 +15,6 @@ import { pathFor } from '../../i18n/routes';
 import { url } from '../../utils/url';
 import EmailHint from './EmailHint.astro';
 import HumanCheck from './HumanCheck.astro';
-import PrivacyNotice from './PrivacyNotice.astro';
 import WhatsAppCta from './WhatsAppCta.astro';
 
 interface Props {
@@ -143,8 +142,6 @@ const id = `lf-${kind}${area ? `-${area}` : ''}`;
         </label>
         <div class="msg">{t.consentError}</div>
       </div>
-
-      <PrivacyNotice lang={lang} />
 
       <HumanCheck lang={lang} />
 

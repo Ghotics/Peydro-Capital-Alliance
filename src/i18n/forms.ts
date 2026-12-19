@@ -1,5 +1,4 @@
-/* Texts inside the lead form card (components/forms/LeadForm.astro) and the short privacy notice
-   (components/forms/PrivacyNotice.astro), in both languages.
+/* Texts inside the lead form card (components/forms/LeadForm.astro), in both languages.
    The Business Office and quick forms use Spanish (the default); the others follow the page language.
    `inquiry` holds the contact and meeting forms (components/forms/InquiryForm.astro).
    What gets SAVED never depends on the language: field names and values are the same in both. */
@@ -120,21 +119,6 @@ const es = {
       receipt: 'Recibirás un acuse de recepción en',
     },
   },
-
-  /* short privacy notice inside the form */
-  privacy: {
-    title: 'Información básica sobre protección de datos',
-    controller: 'Responsable',
-    purpose: 'Finalidad',
-    purposeText: 'Atender tu solicitud, contactarte por teléfono, WhatsApp o correo y, si lo pides, gestionar tu cita.',
-    basis: 'Legitimación',
-    basisText: 'Tu propia solicitud (art. 6.1.b RGPD).',
-    recipients: 'Destinatarios',
-    recipientsText: 'No cedemos tus datos a terceros. Algunos proveedores que nos prestan servicio están en EE. UU., con las garantías que exige el RGPD.',
-    rights: 'Derechos',
-    rightsBefore: 'Acceder, rectificar y suprimir tus datos, y los demás derechos que explicamos en la',
-    rightsLink: 'Política de privacidad',
-  },
 };
 
 const en: typeof es = {
@@ -242,20 +226,6 @@ const en: typeof es = {
       doneText: 'PCA will contact you to arrange the meeting.',
       receipt: 'You will receive an acknowledgement at',
     },
-  },
-
-  privacy: {
-    title: 'Basic information on data protection',
-    controller: 'Controller',
-    purpose: 'Purpose',
-    purposeText: 'To handle your request, contact you by phone, WhatsApp or email and, if you ask, manage your appointment.',
-    basis: 'Legal basis',
-    basisText: 'Your own request (art. 6.1.b GDPR).',
-    recipients: 'Recipients',
-    recipientsText: "We don't share your data with third parties. Some providers that serve us are in the US, with the safeguards the GDPR requires.",
-    rights: 'Rights',
-    rightsBefore: 'Access, correct and delete your data, and the other rights we explain in the',
-    rightsLink: 'Privacy policy',
   },
 };
 
