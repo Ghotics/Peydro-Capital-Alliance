@@ -11,7 +11,6 @@ import { pathFor } from '../../i18n/routes';
 import { url } from '../../utils/url';
 import EmailHint from './EmailHint.astro';
 import HumanCheck from './HumanCheck.astro';
-import PrivacyNotice from './PrivacyNotice.astro';
 
 interface Props {
   kind: 'contact' | 'meeting';
@@ -86,8 +85,6 @@ const id = `lf-${kind}`;
         </label>
         <div class="msg" id={`${id}-privacy-e`}>{i.consentError}</div>
       </div>
-
-      <PrivacyNotice lang={lang} />
 
       <HumanCheck lang={lang} />
 

@@ -64,7 +64,7 @@ src/
 │  ├─ ThemeToggle.astro    Gold ⇄ Dark switch
 │  ├─ LangSwitch.astro     ES / EN switch
 │  ├─ pages/               the layout of each translated page (HomePage, EcosystemsPage, GizaPage…)
-│  ├─ forms/               LeadForm and InquiryForm (the form cards), FormAside (dark side panel), CampaignBanner, EmailHint ("¿Querías decir…?"), HumanCheck (anti-spam box), PrivacyNotice, FormIcon
+│  ├─ forms/               LeadForm and InquiryForm (the form cards), FormAside (dark side panel), CampaignBanner, EmailHint ("¿Querías decir…?"), HumanCheck (anti-spam box), FormIcon
 │  └─ legal/               Fill (highlights details still to fill in)
 ├─ i18n/                  languages
 │  ├─ config.ts            the languages (Spanish is the main one)
@@ -192,7 +192,7 @@ src/
   Giza and Business Office don't show it. Empty `whatsappNumber` = no button anywhere.
   The privacy tick box on every form also says PCA may contact the visitor by phone, WhatsApp or email.
 - A hidden "website" field catches spam bots: if it is filled in, the form pretends to succeed and sends nothing.
-- **Privacy:** every form has the privacy tick box, a short data-protection notice (`PrivacyNotice`) and a link to `/privacidad`
+- **Privacy:** every form has the privacy tick box with a link to `/privacidad`
   that opens in a new tab, so the visitor doesn't lose what they typed. The message box is always optional.
 
 ## Palette switch
