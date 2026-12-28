@@ -6,8 +6,7 @@ import addresses from './src/data/addresses.json' with { type: 'json' };
 //
 // The website's address is "site" in src/data/addresses.json. It is used for the canonical and language links.
 // Nothing needs to be set on the host: `npm run build` is enough (Vercel, Netlify, Cloudflare, Hostinger…).
-// Only the GitHub Pages workflow (.github/workflows/deploy.yml) fills in SITE_URL and BASE_PATH, because without
-// a domain of its own the site lives in a sub-folder there (<account>.github.io/<repository>).
+// SITE_URL and BASE_PATH are only for building it for another place, e.g. a sub-folder (.github/workflows/checks.yml).
 export default defineConfig({
   site: process.env.SITE_URL || addresses.site,
   base: process.env.BASE_PATH || '/',

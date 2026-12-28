@@ -1,7 +1,7 @@
 ---
 /* A page that was retired: sends visitors (and search engines) to the page that replaces it.
-   GitHub Pages can't answer with a real 301, so this is the nearest thing: an instant refresh plus a canonical link,
-   which Google treats as a permanent move. On a host with redirects, replace these pages with 301 rules.
+   On Vercel the permanent redirects in vercel.json answer first; add the retired address there too.
+   This page is the fallback for a host without redirects: an instant refresh plus a canonical link.
      <RedirectPage to="ecosystems" lang="es" /> */
 import type { Lang } from '../i18n/config';
 import { pathFor, type PageKey } from '../i18n/routes';

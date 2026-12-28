@@ -3,6 +3,9 @@
 How to move to another GitHub account, another host or another domain without losing a lead.
 Covers both repositories: this one (website) and the CRM.
 
+**Where things are:** the website is on Vercel (`vercel.json`). The CRM is still on GitHub Pages, in the Ghotics account.
+As long as it is: keep the DNS records `crm` and `_github-pages-challenge-ghotics`, and the domain verified in that account.
+
 **The short version:** the forms are saved by Supabase, not by GitHub or the host. Moving the code changes nothing for them.
 What can break them is a change of **address**: the server only accepts forms from the website it knows, the anti-spam check
 only runs on the domains on its list, and printed QR codes open a fixed address.
@@ -33,8 +36,8 @@ pages. The build stops if one of them no longer leads to its form (`scripts/chec
 ## The check
 
 **GitHub → Actions → "Check the forms flow" → Run workflow.** It follows the flow online (pages, QR addresses, server, CRM,
-calendars, anti-spam), saves nothing, and for each problem says where to fix it. It also runs after each deploy to GitHub Pages.
-With another host, press the button after each change of address.
+calendars, anti-spam), saves nothing, and for each problem says where to fix it. On Vercel it also runs
+after each deploy of the real site. Press the button after each change of address.
 
 It can't see emails, Telegram or a real booking. For those, send one test from each form (see step 4).
 
@@ -49,6 +52,9 @@ It can't see emails, Telegram or a real booking. For those, send one test from e
       5 minutes, one day before.
 
 ## 2. The new GitHub account
+
+**Leaving GitHub Pages at the same time? Change the host first (steps 3 and 4) and transfer the repository last.** The domain is
+verified in the old account, so a transferred repository can't publish on it, and the site would go down until the new host is ready.
 
 - [ ] **Transfer** each repository (Settings → General → Danger Zone → Transfer ownership) instead of copying the files: the
       history and the pull requests go with it.
@@ -73,7 +79,7 @@ Both are static sites. Any host works with these settings, and needs no variable
       code travels there), and show `404.html` for unknown addresses. Most static hosts do; the check tests the first two.
 - [ ] If it supports redirects, add a permanent one (301) from `/crecimiento-compuesto` to `/ecosistemas`, and from
       `/en/compound-growth` to `/en/ecosystems`.
-- [ ] Not on GitHub Pages any more? Delete `.github/workflows/deploy.yml` in both repositories. Keep the other workflows.
+- [ ] Not on GitHub Pages any more? Delete `.github/workflows/deploy.yml` in that repository (website: done). Keep the other workflows.
 
 ### Try it before switching
 
@@ -89,15 +95,16 @@ The new host gives a temporary address (for example `https://something.example.a
 
 ### Same domain, new host (what we expect)
 
-1. Old GitHub repository → Settings → Pages → **Remove** the custom domain. GitHub accepts a domain in one place only, and if the
-   domain was verified in the old account (account Settings → Pages), remove it there as well.
-2. New host → add `www.peydrocapitalalliance.com`, and in the CRM's site `crm.peydrocapitalalliance.com`.
-3. Hostinger → DNS: change **only** the `www`, `crm` and `@` records to what the new host asks for.
-   **Don't touch** the Zoho (MX, SPF, DKIM) and Resend records: the emails depend on them.
-4. Wait until both addresses open with HTTPS.
+1. New host → add `www.peydrocapitalalliance.com` and `peydrocapitalalliance.com` (sending visitors to `www`), and in the CRM's
+   site `crm.peydrocapitalalliance.com`. If it says the domain is used by another account, add the TXT record it asks for.
+2. Hostinger → DNS: change **only** the records of what is moving (`www` and `@` for the website, `crm` for the CRM) to what the
+   new host asks for. **Don't touch** the Zoho (MX, SPF, DKIM) and Resend records: the emails depend on them.
+3. Wait until the addresses open with HTTPS from the new host.
+4. Old GitHub repository → Settings → Pages → **Remove** the custom domain and unpublish. When nothing is left on GitHub Pages,
+   also remove the verified domain (account Settings → Pages) and its `_github-pages-challenge-…` record.
 
-No address changes, so nothing has to be edited in the code, Supabase, Cloudflare or Cal.com. Between 1 and 4 the site can be
-down for some minutes: do it when nobody is sending forms.
+No address changes, so nothing has to be edited in the code, Supabase, Cloudflare or Cal.com. Between 2 and 3 some
+visitors can see a certificate warning for a few minutes: do it when nobody is sending forms.
 
 ### New domain
 

@@ -140,9 +140,9 @@ src/
 
 - **Spanish is the main language**: its pages have no prefix (`/quienes-somos`). English pages live under `/en/` (`/en/about`).
 - The **ES / EN switch** (top bar from 760px up, and in the phone menu) opens the same page in the other language, using `src/i18n/routes.ts`. Pages that only exist in Spanish (Business Office, quick form) have no switch.
-- Each page tells search engines about its other-language version (`hreflang` links in `<head>`), once the site address is known (on GitHub Pages).
+- Each page tells search engines about its other-language version (`hreflang` links in `<head>`), built with the address in `src/data/addresses.json`.
 - **The language never changes by itself:** every link, button and form on an English page leads to English pages (`/en/contact`, `/en/privacy`…), and the same for Spanish.
-- **"Page not found":** GitHub Pages shows `/404.html` (Spanish) for every unknown address. A small script there sends English visitors to `/en/not-found`: anyone whose address starts with `/en/`, or who chose English with the switch (remembered in the browser under `pca-lang`, see the privacy policy, section 10).
+- **"Page not found":** Vercel shows `/404.html` (Spanish) for every unknown address. A small script there sends English visitors to `/en/not-found`: anyone whose address starts with `/en/`, or who chose English with the switch (remembered in the browser under `pca-lang`, see the privacy policy, section 10).
 - **Irene's form** exists in both languages (`/planificacion-financiera`, `/en/financial-planning`) and saves exactly the same fields in both; only the `page` value shows which one was used. Its texts: `src/i18n/pages/planning.ts` (page) and `src/i18n/forms.ts` (form card).
 - **The privacy policy** exists in both languages (`/privacidad`, `/en/privacy`); the English one says the Spanish version prevails. Bilingual details (dates, providers, retention) are in `src/data/legal.ts`.
 - **Spanish only, on purpose:** the Business Office forms and the quick form (reached through QR codes and outside links, for a Spanish audience).
@@ -209,8 +209,9 @@ The site builds to plain static files in `dist/`, so any static host works (Netl
 
 Nothing has to be set on the host: the addresses are in `src/data/addresses.json`.
 
-**Now:** GitHub Pages (`.github/workflows/deploy.yml`). The workflow takes the address from the Pages settings,
-so it works in any GitHub account and repository, with or without a domain of its own.
+**Now:** Vercel, connected to this repository. Every push to `main` is published; every pull request gets a preview address.
+The settings are in `vercel.json` (build, checks, addresses ending in `/`, permanent redirects of retired pages).
+The forms don't send from a preview address: the server only accepts the real one.
 
 **Moving to another GitHub account, host or domain:** follow [docs/migration.md](docs/migration.md).
 
@@ -229,7 +230,7 @@ so it works in any GitHub account and repository, with or without a domain of it
 | "You'll receive a confirmation at…" line | `confirmationEmails` in `src/data/forms.ts` | `true` |
 | Telegram listed on the privacy page | `telegramAlerts` in `src/data/forms.ts` | `true` since 2026-11-26 (Telegram alerts are on in Supabase, see the CRM repo's `docs/telegram-setup.md`) |
 | Addresses: this website, the server that saves the forms, the CRM (only for the check) | `src/data/addresses.json` | the PCA domain and Supabase project |
-| Host of the website, on the privacy page | `hosting` in `src/data/legal.ts` | GitHub |
+| Host of the website, on the privacy page | `hosting` in `src/data/legal.ts` | Vercel |
 
 ## Before launch
 

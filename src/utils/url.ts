@@ -1,5 +1,5 @@
-/* Internal links must include the site's base path, because on GitHub Pages the site lives in a
-   sub-folder (ghotics.github.io/Peydro-Capital-Alliance/). With a custom domain the base is "/"
+/* Internal links must include the site's base path, in case the site lives in a sub-folder
+   (example.github.io/Peydro-Capital-Alliance/). On its own domain the base is "/"
    and these helpers change nothing. The base is set in astro.config.mjs.
 
    Always write internal links as  href={url('/giza')}  instead of  href="/giza". */
