@@ -1,6 +1,7 @@
 # "Does everything work where it is now?" Follows the forms flow online, from the QR codes to the CRM, without saving
 # anything (scripts/check-flow.mjs). Press "Run workflow" after any change of address, host, domain or account.
-# It also runs after each deploy, and on pull requests that touch the addresses (there it only reports).
+# It also runs after each deploy (GitHub Pages calls it; Vercel tells GitHub when a production deploy is ready),
+# and on pull requests that touch the addresses (there it only reports).
 name: Check the forms flow
 
 on:
@@ -13,6 +14,7 @@ on:
         description: 'CRM to check (empty = "crm" in src/data/addresses.json)'
         required: false
   workflow_call:
+  deployment_status:
   pull_request:
     branches: [main]
     paths:
@@ -25,6 +27,10 @@ permissions:
 
 jobs:
   flow:
+    # From Vercel: only when the real site is ready, not for the preview of each pull request.
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment_status.environment, 'Production'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
